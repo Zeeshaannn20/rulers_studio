@@ -1,4 +1,6 @@
 import { ev } from "./analytics";
+import { whenAllowed, getConsent } from "./consent";
+import { newEventId, toServer, type MetaCustom } from "./metaEvents";
 
 // Meta Pixel helpers. Never put a name, email or phone number in the params.
 declare global {
@@ -11,43 +13,50 @@ declare global {
 // Set NEXT_PUBLIC_META_PIXEL_ID in Vercel to change it without touching code.
 export const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "1614687364030894";
 
-function newId() {
-  try {
-    return crypto.randomUUID();
-  } catch {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2);
-  }
-}
+export { newEventId };
+
+// "1" when the visitor accepted tracking. Sent with a form so the server knows it may tell Meta.
+export const consentFlag = () => (getConsent() === "granted" ? "1" : "0");
 
 // The same conversion in Google Analytics' own names, so GA4 reports leads and bookings by traffic source.
 const GA_NAME: Record<string, string> = {
   Lead: "generate_lead",
   InitiateCheckout: "begin_checkout",
   Purchase: "purchase",
-  CrewApplication: "crew_application",
+  SubmitApplication: "crew_application",
   Contact: "contact",
+  Schedule: "schedule",
 };
 
-export function track(event: string, params: Record<string, unknown> = {}, custom = false) {
-  const eventID = newId();
-  try {
-    window.fbq?.(custom ? "trackCustom" : "track", event, params, { eventID });
-  } catch {
-    // tracking must never break the site
-  }
-  const p = params as { value?: number; currency?: string; content_name?: string };
-  ev(GA_NAME[event] || event.toLowerCase(), {
-    value: p.value,
-    currency: p.currency,
-    item_name: p.content_name,
-    transaction_id: event === "Purchase" ? eventID : undefined,
-    page: typeof window !== "undefined" ? window.location.pathname : undefined,
+// One Meta event: the browser Pixel, and (for standard events) the same event ID to our server for
+// the Conversions API, so Meta counts it once. Pass eventId when the server already sent this event
+// (form routes do that for Lead, Purchase and SubmitApplication). Waits for consent; dropped if declined.
+export function track(event: string, params: MetaCustom & Record<string, unknown> = {}, custom = false, eventId?: string) {
+  const eventID = eventId || newEventId();
+  whenAllowed(() => {
+    try {
+      window.fbq?.(custom ? "trackCustom" : "track", event, params, { eventID });
+    } catch {
+      // tracking must never break the site
+    }
+    if (!custom && !eventId) toServer(event, eventID, params);
+    // conversions only: section and content views already have their own GA4 events
+    const ga = GA_NAME[event];
+    if (!ga) return;
+    const p = params as MetaCustom;
+    ev(ga, {
+      value: p.value,
+      currency: p.currency,
+      item_name: p.content_name,
+      transaction_id: event === "Purchase" ? eventID : undefined,
+      page: window.location.pathname,
+    });
+    // keep the full recording of every converting visit in Clarity
+    try {
+      window.clarity?.("upgrade", event);
+    } catch {
+      /* ignore */
+    }
   });
-  // keep the full recording of every converting visit in Clarity
-  try {
-    window.clarity?.("upgrade", event);
-  } catch {
-    /* ignore */
-  }
   return eventID;
 }

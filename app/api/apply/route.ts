@@ -3,6 +3,7 @@ import { applicationSchema, toFieldErrors, CV_MAX_BYTES, CV_TYPES, formatPhone }
 import { rateLimited } from "@/lib/rateLimit";
 import { sendToSheet } from "@/lib/sheet";
 import { getRole } from "@/data/roles";
+import { sendConversion } from "@/lib/metaCapi";
 
 export const maxDuration = 60;
 
@@ -39,6 +40,8 @@ export async function POST(req: Request) {
   const looksRight = head === "25504446" /* %PDF */ || head === "504b0304" /* docx (zip) */ || head === "d0cf11e0" /* old .doc */;
   if (!looksRight) return cvBad;
 
+  const meta = body as { metaEventId?: unknown; metaConsent?: unknown };
+  const capi = sendConversion(req, { name: "SubmitApplication", id: meta.metaEventId, consent: meta.metaConsent, email: d.email, phone: d.phone, custom: { content_name: d.role.slice(0, 60) } });
   const ok = await sendToSheet(
     "application",
     {
@@ -60,6 +63,7 @@ export async function POST(req: Request) {
   if (ok === false) {
     return NextResponse.json({ ok: false, error: "Couldn't send your application right now. Please try again in a minute." }, { status: 502 });
   }
+  await capi;
   if (ok === null) console.log("[apply] CREW_SHEET_URL not set — application received:", { ...d, cv: `${bytes.length} bytes` });
   return NextResponse.json({ ok: true });
 }

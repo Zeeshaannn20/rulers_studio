@@ -28,8 +28,8 @@ const REQUIREMENTS = [...SERVICES.map((s) => s.title), OTHER];
 // every project page, and is the whole Contact page.
 export default function ContactBlock({ id = "contact", headingAs = "h2" }: { id?: string; headingAs?: "h1" | "h2" }) {
   const pathname = usePathname();
-  const { errors, state, formError, onSubmit, validateField, clearError } = useSubmit("/api/enquiry", enquirySchema, () =>
-    track("Lead", { content_name: "Website contact form" })
+  const { errors, state, formError, onSubmit, validateField, clearError } = useSubmit("/api/enquiry", enquirySchema, (id) =>
+    track("Lead", { content_name: "Website contact form" }, false, id)
   );
   const [picked, setPicked] = useState<string[]>([]);
   const f = (n: string) => `${id}-${n}`;

@@ -99,8 +99,14 @@ export default function Header() {
 
   useEffect(() => {
     const close = () => setOpen(false);
+    // Escape closes the menu, as people expect of any full-screen window
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("rs:close-menu", close);
-    return () => document.removeEventListener("rs:close-menu", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("rs:close-menu", close);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   const current = (href: string) =>

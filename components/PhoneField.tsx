@@ -2,6 +2,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { COUNTRIES, TOP_COUNT, DEFAULT_CC, countryByIso, countryFromIntl, flagOf, type Country } from "@/lib/countries";
 import { normalisePhone } from "@/lib/validation";
+import { ev } from "@/lib/analytics";
 
 // Phone number box with a country picker in front of it. India (+91) is the default.
 // The picked country goes to the server as a hidden "<name>Cc" field, so the right rules are used.
@@ -76,6 +77,7 @@ export default function PhoneField({
 
   function pick(c: Country) {
     setCc(c);
+    ev("field_change", { field: "country_code", field_type: "select", option: c.iso, page: window.location.pathname });
     setOpen(false);
     setQ("");
     // re-clean what's already typed for the new country's rules

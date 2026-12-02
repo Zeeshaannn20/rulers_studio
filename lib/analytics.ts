@@ -2,7 +2,10 @@
 // (heatmaps, scroll maps, session recordings). Both switch on only when their ID is set in Vercel:
 //   NEXT_PUBLIC_GA_ID       e.g. G-XXXXXXXXXX
 //   NEXT_PUBLIC_CLARITY_ID  e.g. abcd1234ef
-// Never put a name, email or phone number in any event.
+// Never put a name, email or phone number in any event. Nothing is sent until the visitor accepts
+// tracking in the cookie banner (lib/consent.ts); events from before that wait, and are dropped on decline.
+import { getConsent, whenAllowed } from "./consent";
+
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
@@ -19,7 +22,7 @@ type Params = Record<string, string | number | boolean | undefined>;
 // Queues for GA4 and Clarity, so events fired before their scripts finish loading are kept, in order.
 let ready = false;
 export function initTrackers() {
-  if (ready || typeof window === "undefined") return;
+  if (ready || typeof window === "undefined" || getConsent() !== "granted") return;
   ready = true;
   if (GA_ID && !window.gtag) {
     window.dataLayer = window.dataLayer || [];
@@ -39,27 +42,33 @@ export function initTrackers() {
 
 // One call sends the event to GA4 (with its details) and to Clarity (so recordings can be filtered by it).
 export function ev(name: string, params: Params = {}, beacon = false) {
-  initTrackers();
-  try {
-    window.gtag?.("event", name, beacon ? { ...params, transport_type: "beacon" } : params);
-  } catch {
-    /* tracking must never break the site */
-  }
-  try {
-    window.clarity?.("event", name);
-  } catch {
-    /* ignore */
-  }
+  if (typeof window === "undefined") return;
+  whenAllowed(() => {
+    initTrackers();
+    try {
+      window.gtag?.("event", name, beacon ? { ...params, transport_type: "beacon" } : params);
+    } catch {
+      /* tracking must never break the site */
+    }
+    try {
+      window.clarity?.("event", name);
+    } catch {
+      /* ignore */
+    }
+  });
 }
 
 // Label a Clarity session (filterable in its dashboard), e.g. tag("source", "instagram").
 export function tag(key: string, value: string) {
-  initTrackers();
-  try {
-    window.clarity?.("set", key, value);
-  } catch {
-    /* ignore */
-  }
+  if (typeof window === "undefined") return;
+  whenAllowed(() => {
+    initTrackers();
+    try {
+      window.clarity?.("set", key, value);
+    } catch {
+      /* ignore */
+    }
+  });
 }
 
 // ───── where the visitor came from ─────
@@ -119,20 +128,22 @@ function store(kind: "local" | "session") {
 // Call once per visit, on the first page the visitor lands on.
 export function captureTouch(): { first: Touch; last: Touch } {
   const now = readTouch();
-  const ls = store("local");
   const ss = store("session");
+  // the first touch is kept across visits only if the visitor accepted cookies; otherwise for this visit
+  const keep = getConsent() === "granted" ? store("local") : ss;
+  const firstKey = keep === ss ? "rs_first_visit" : "rs_first";
   let first: Touch | null = null;
   let last: Touch | null = null;
   try {
-    first = JSON.parse(ls?.getItem("rs_first") || "null");
+    first = JSON.parse(keep?.getItem(firstKey) || ss?.getItem("rs_first_visit") || "null");
     last = JSON.parse(ss?.getItem("rs_last") || "null");
   } catch {
     /* ignore */
   }
-  if (!first) {
-    first = now;
+  if (!first || !keep?.getItem(firstKey)) {
+    first = first || now;
     try {
-      ls?.setItem("rs_first", JSON.stringify(now));
+      keep?.setItem(firstKey, JSON.stringify(first));
     } catch {
       /* ignore */
     }

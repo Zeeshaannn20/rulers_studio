@@ -1,8 +1,10 @@
 "use client";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CLARITY_ID, GA_ID, captureTouch, ev, initTrackers, tag } from "@/lib/analytics";
+import { track } from "@/lib/fbq";
+import { getConsent, onConsent } from "@/lib/consent";
 
 // Readable names for the home page sections (other pages fall back to the section's own class or id).
 const SECTION_NAMES: [string, string][] = [
@@ -44,6 +46,16 @@ const clean = (s: string | null | undefined, max = 60) => (s || "").replace(/\s+
 // and the exact section and scroll depth when someone leaves.
 export default function SiteAnalytics() {
   const pathname = usePathname();
+  // Google Analytics and Clarity load only after the visitor accepts cookies
+  const [allowed, setAllowed] = useState(false);
+  const abandonRef = useRef<() => void>();
+  useEffect(() => {
+    setAllowed(getConsent() === "granted");
+    return onConsent((v) => {
+      setAllowed(v === "granted");
+      if (v === "granted") initTrackers();
+    });
+  }, []);
 
   // where they came from (once per visit)
   useEffect(() => {
@@ -116,11 +128,7 @@ export default function SiteAnalytics() {
             seen.add(name);
             const order = blocks.indexOf(e.target) + 1;
             ev("section_view", { section: name, position: order, page });
-            try {
-              window.fbq?.("trackCustom", "SectionView", { section: name, page });
-            } catch {
-              /* ignore */
-            }
+            track("SectionView", { content_name: name }, true);
           }
         }
       },
@@ -155,17 +163,14 @@ export default function SiteAnalytics() {
     // project pages count as "viewed content" for Meta audiences
     const m = page.match(/^\/projects\/([^/]+)/);
     if (m) {
-      try {
-        window.fbq?.("track", "ViewContent", { content_name: m[1], content_type: "film" });
-      } catch {
-        /* ignore */
-      }
+      track("ViewContent", { content_name: m[1], content_type: "film" });
       ev("view_project", { project: m[1] });
     }
 
     return () => {
       // moving to another page inside the site
       leave();
+      abandonRef.current?.();
       cancelAnimationFrame(id);
       cancelAnimationFrame(raf);
       io.disconnect();
@@ -210,20 +215,102 @@ export default function SiteAnalytics() {
       const where = blockOf(t);
       ev("ui_click", { label, kind, section: where, destination: dest || undefined, page: window.location.pathname });
       if (kind === "email" || kind === "phone" || kind === "whatsapp" || (kind === "outbound" && /instagram|linkedin|youtube|behance|vimeo/.test(dest))) {
-        try {
-          window.fbq?.("track", "Contact", { content_name: kind === "outbound" ? dest : kind });
-        } catch {
-          /* ignore */
-        }
+        track("Contact", { content_name: kind === "outbound" ? dest : kind });
       }
     };
 
-    const started = new WeakSet<HTMLFormElement>();
+    // Forms: which fields people touch and where they give up. Field names and types only;
+    // what anyone types is never read, and password, OTP and card fields are skipped entirely.
+    type FormState = { name: string; touched: Set<string>; last: string; submitted: boolean; page: string };
+    const forms = new Map<HTMLFormElement, FormState>();
+    const formName = (f: HTMLFormElement) => clean(f.getAttribute("aria-label") || f.id || blockOf(f), 40);
+    const fieldOf = (el: Element | null) => {
+      const input = el?.closest?.("input,textarea,select,[role=combobox],[role=listbox]") as HTMLInputElement | null;
+      if (!input) return null;
+      const type = (input.getAttribute("type") || input.tagName).toLowerCase();
+      const box = type === "checkbox" || type === "radio";
+      // unnamed tick boxes (the requirement chips) are named by their own label, which is our text, not the visitor's
+      const name = clean(input.getAttribute("name") || input.id || input.getAttribute("aria-label") || (box ? input.closest("label")?.textContent : ""), 40);
+      const ac = (input.getAttribute("autocomplete") || "").toLowerCase();
+      if (!name || type === "hidden" || type === "password" || input.classList.contains("hp") || /one-time-code|cc-|password/.test(ac) || /otp|card|cvv|pass/i.test(name)) return null;
+      return { input, type, name };
+    };
     const onFocus = (e: FocusEvent) => {
+      const field = fieldOf(e.target as Element | null);
       const f = (e.target as Element | null)?.closest?.("form") as HTMLFormElement | null;
-      if (!f || started.has(f)) return;
-      started.add(f);
-      ev("form_start", { form: f.getAttribute("aria-label") || f.id || blockOf(f), page: window.location.pathname });
+      if (!f || !field) return;
+      let st = forms.get(f);
+      if (!st) {
+        st = { name: formName(f), touched: new Set(), last: "", submitted: false, page: window.location.pathname };
+        forms.set(f, st);
+        ev("form_start", { form: st.name, first_field: field.name, page: st.page });
+      }
+      st.last = field.name;
+      if (!st.touched.has(field.name)) {
+        st.touched.add(field.name);
+        ev("field_focus", { form: st.name, field: field.name, field_type: field.type, order: st.touched.size, page: st.page });
+      }
+    };
+    const onChange = (e: Event) => {
+      const field = fieldOf(e.target as Element | null);
+      const f = (e.target as Element | null)?.closest?.("form") as HTMLFormElement | null;
+      if (!field) return;
+      const el = field.input;
+      const p: Record<string, string | boolean | number> = { form: f ? formName(f) : blockOf(el), field: field.name, field_type: field.type, page: window.location.pathname };
+      if (field.type === "checkbox" || field.type === "radio") p.checked = el.checked;
+      else if (field.type === "file") p.attached = !!el.files?.length;
+      else if (field.type === "select") p.option = clean((el as unknown as HTMLSelectElement).selectedOptions?.[0]?.text, 40);
+      else p.filled = !!el.value;
+      ev("field_change", p);
+    };
+    const onSubmit = (e: Event) => {
+      const f = e.target as HTMLFormElement;
+      const st = forms.get(f);
+      ev("form_submit", { form: st?.name || formName(f), fields_touched: st?.touched.size || 0, page: window.location.pathname });
+      if (st) st.submitted = true;
+    };
+    // a form someone started and left without sending
+    const abandon = () => {
+      for (const [f, st] of forms) {
+        if (st.submitted) continue;
+        st.submitted = true;
+        ev("form_abandon", { form: st.name, last_field: st.last, fields_touched: st.touched.size, page: st.page }, true);
+        forms.delete(f);
+      }
+    };
+    abandonRef.current = abandon;
+
+    // windows (menu, booking, name step) opening and closing; the opening intro is not counted
+    const openDialogs = new Set<string>();
+    let mo = 0;
+    const scanDialogs = () => {
+      mo = 0;
+      const now = new Set<string>();
+      document.querySelectorAll("[role=dialog]").forEach((d) => {
+        if (d.classList.contains("intro") || d.getAttribute("aria-hidden") === "true") return;
+        now.add(clean(d.getAttribute("aria-label") || d.className, 40));
+      });
+      for (const n of now) if (!openDialogs.has(n)) ev("modal_open", { modal: n, page: window.location.pathname });
+      for (const n of openDialogs) if (!now.has(n)) ev("modal_close", { modal: n, page: window.location.pathname });
+      openDialogs.clear();
+      now.forEach((n) => openDialogs.add(n));
+    };
+    const observer = new MutationObserver(() => {
+      if (!mo) mo = window.setTimeout(scanDialogs, 120);
+    });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-hidden"] });
+
+    // accordions and dropdowns: which ones get opened (FAQ questions, services)
+    const onToggle = (e: MouseEvent) => {
+      const t = (e.target as Element | null)?.closest?.("[aria-expanded]");
+      if (!t || t.closest("form")) return;
+      // buttons that open a whole window (the menu) are already counted as modal_open
+      const ctl = t.getAttribute("aria-controls");
+      if (ctl && document.getElementById(ctl)?.getAttribute("role") === "dialog") return;
+      window.setTimeout(() => {
+        const open = t.getAttribute("aria-expanded") === "true";
+        ev(open ? "toggle_open" : "toggle_close", { label: clean((t as HTMLElement).innerText || t.getAttribute("aria-label"), 80), section: blockOf(t), page: window.location.pathname });
+      }, 0);
     };
 
     // real video watching (not the silent looping previews)
@@ -254,11 +341,21 @@ export default function SiteAnalytics() {
 
     document.addEventListener("click", onClick, { capture: true, passive: true });
     document.addEventListener("focusin", onFocus, { passive: true });
+    document.addEventListener("change", onChange, { capture: true, passive: true });
+    document.addEventListener("submit", onSubmit, { capture: true });
+    document.addEventListener("click", onToggle, { passive: true });
+    window.addEventListener("pagehide", abandon);
     document.addEventListener("play", onPlay, { capture: true, passive: true });
     document.addEventListener("timeupdate", onTime, { capture: true, passive: true });
     return () => {
       document.removeEventListener("click", onClick, { capture: true });
       document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("change", onChange, { capture: true });
+      document.removeEventListener("submit", onSubmit, { capture: true });
+      document.removeEventListener("click", onToggle);
+      window.removeEventListener("pagehide", abandon);
+      observer.disconnect();
+      window.clearTimeout(mo);
       document.removeEventListener("play", onPlay, { capture: true });
       document.removeEventListener("timeupdate", onTime, { capture: true });
     };
@@ -266,13 +363,13 @@ export default function SiteAnalytics() {
 
   return (
     <>
-      {GA_ID && (
+      {allowed && GA_ID && (
         <>
           {/* the config command is queued by initTrackers(); this only loads Google's library */}
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" onLoad={initTrackers} />
         </>
       )}
-      {CLARITY_ID && (
+      {allowed && CLARITY_ID && (
         <Script id="clarity" strategy="lazyOnload">{`
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;

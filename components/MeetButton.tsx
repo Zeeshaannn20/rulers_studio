@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { track } from "@/lib/fbq";
+import { track, newEventId, consentFlag } from "@/lib/fbq";
+import { ev } from "@/lib/analytics";
 import { leadSource } from "@/lib/analytics";
 import { createPortal } from "react-dom";
 import { Arrow } from "./Icons";
@@ -39,6 +40,7 @@ export default function MeetButton({ className = "btn dark", label: idle = "Book
   function begin() {
     if (busy) return;
     if (paid) return setSession(paid);
+    ev("booking_step", { step: "start" });
     setAsking(true);
   }
 
@@ -61,18 +63,27 @@ export default function MeetButton({ className = "btn dark", label: idle = "Book
         theme: { color: "#0b0b0b" },
         prefill: { name },
         notes: { name },
-        modal: { ondismiss: () => setBusy("") },
+        modal: {
+          ondismiss: () => {
+            setBusy("");
+            ev("booking_step", { step: "payment_closed" });
+          },
+        },
         handler: async (r: RzpResponse) => {
           setBusy("verifying");
+          ev("booking_step", { step: "payment_done" });
+          // the server sends the Purchase to Meta with this ID; the Pixel below uses the same one
+          const purchaseId = newEventId();
           const v = await fetch("/api/meet/verify", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature, name }),
+            body: JSON.stringify({ orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature, name, metaEventId: purchaseId, metaConsent: consentFlag() }),
           })
             .then((x) => x.json())
             .catch(() => ({ ok: false }));
           // payment confirmed by the server: count it once, whichever way the booking page opens
-          if (v.ok) track("Purchase", { value: order.amount / 100, currency: order.currency || "INR", content_name: "Strategy call" });
+          if (v.ok) track("Purchase", { value: order.amount / 100, currency: order.currency || "INR", content_name: "Strategy call" }, false, purchaseId);
+          else ev("booking_step", { step: "verify_failed" });
           if (v.ok && v.calLink) {
             setBusy("");
             const p: Paid = { calLink: v.calLink, email: v.email || "", name, paymentId: v.paymentId || r.razorpay_payment_id, at: Date.now() };
@@ -88,10 +99,14 @@ export default function MeetButton({ className = "btn dark", label: idle = "Book
           }
         },
       });
-      rzp.on("payment.failed", (e) => toast(e.error?.description || "Payment failed. Please try again."));
+      rzp.on("payment.failed", (e) => {
+        ev("booking_step", { step: "payment_failed" });
+        toast(e.error?.description || "Payment failed. Please try again.");
+      });
       rzp.open();
       track("InitiateCheckout", { value: order.amount / 100, currency: order.currency || "INR", content_name: "Strategy call" });
     } catch (e) {
+      ev("booking_step", { step: "checkout_error" });
       toast((e as Error).message);
       setBusy("");
     }
@@ -211,6 +226,8 @@ function BookingModal({ paid, onBooked, onClose }: { paid: Paid; onBooked: () =>
     document.documentElement.classList.add("modal-open");
     onCalBooked = (d) => {
       onBooked();
+      // the call is on the calendar: Meta's standard "Schedule" event (browser Pixel and server)
+      track("Schedule", { content_name: "Strategy call" });
       if (d.startTime) {
         const t = new Date(d.startTime);
         setWhen(

@@ -13,6 +13,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Suspense } from "react";
 import MetaPixel from "@/components/MetaPixel";
 import SiteAnalytics from "@/components/SiteAnalytics";
+import ConsentBanner from "@/components/ConsentBanner";
 
 // Fonts are self-hosted from /app/fonts (no request to Google at runtime). All are SIL Open Font License.
 const inter = localFont({
@@ -124,6 +125,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {SHOW_INTRO && <Intro />}
         <Analytics />
         <SiteAnalytics />
+        <ConsentBanner />
         <Suspense fallback={null}>
           <MetaPixel />
         </Suspense>

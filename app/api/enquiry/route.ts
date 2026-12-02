@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { enquirySchema, toFieldErrors, formatPhone } from "@/lib/validation";
 import { rateLimited } from "@/lib/rateLimit";
 import { sendToSheet } from "@/lib/sheet";
+import { sendConversion } from "@/lib/metaCapi";
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
@@ -32,6 +33,10 @@ export async function POST(req: Request) {
   try {
     if (db) await db.enquiry.create({ data: record });
     else console.log("[enquiry] DATABASE_URL not set — received:", record);
+    // the lead goes to the sheet and (if the visitor accepted cookies) to Meta as a Lead, at the same time.
+    // Meta failing never fails the form: sendConversion never throws.
+    const meta = body as { metaEventId?: unknown; metaConsent?: unknown };
+    const capi = sendConversion(req, { name: "Lead", id: meta.metaEventId, consent: meta.metaConsent, email: record.email, phone: record.mobile, custom: { content_name: "Website contact form" } });
     await sendToSheet("enquiry", {
       name: record.name,
       mobile: record.mobile,
@@ -41,6 +46,7 @@ export async function POST(req: Request) {
       budget: record.budgetRange,
       page: record.sourcePage,
     });
+    await capi;
     // TODO: email business@rulersstudio.com + auto-reply (Resend / SES) — brief section 8.4
   } catch (e) {
     console.error("[enquiry] save failed", e);

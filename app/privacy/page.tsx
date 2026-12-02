@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ConsentReset from "@/components/ConsentReset";
 import Words from "@/components/Words";
 import Footer from "@/components/Footer";
 import { SITE } from "@/data/site";
@@ -42,21 +43,27 @@ export default function PrivacyPage() {
 
           <h2>Analytics and advertising</h2>
           <p>
-            We use Vercel Analytics to count visits. It does not use cookies or identify you. We also use the Meta Pixel, a small piece of
-            code from Meta (Facebook and Instagram). It tells Meta when someone visits a page, sends a form, or starts or completes a payment, so we can measure our ads and show them to people likely to be interested. We never send your name,
-            email or phone number with these events. Meta may use cookies and combine this with what it already knows from your Meta
-            account, under{" "}
+            We use Vercel Analytics to count visits. It does not use cookies or identify you and runs for everyone. Everything else in
+            this section runs only if you tap <strong>Accept</strong> in the cookie notice. If you tap Decline, none of it loads and
+            nothing about your visit is sent to Meta, Google or Microsoft.
+          </p>
+          <p>
+            With your consent we use the Meta Pixel, a small piece of code from Meta (Facebook and Instagram). It tells Meta when someone
+            views a page, contacts us, sends a form, or starts or completes a payment, so we can measure our ads and show them to people
+            likely to be interested. Our server also sends the same events to Meta directly (Meta&rsquo;s Conversions API), with your IP
+            address, browser type and Meta&rsquo;s own cookies. When you send a form or pay for a call, it adds your email address and
+            phone number in hashed form: scrambled one way so they cannot be read, which lets Meta match the event to a Meta account
+            without receiving the details themselves. We never send your name, your message or your CV to Meta. Meta handles this under{" "}
             <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">
               Meta&rsquo;s privacy policy
             </a>
-            . You can control ads based on this activity in your Facebook or Instagram ad settings, or block it with your browser&rsquo;s
-            tracking protection.
+            , and you can control ads based on it in your Facebook or Instagram ad settings.
           </p>
           <p>
-            To understand how people use the site and improve it, we also use Google Analytics and Microsoft Clarity. They record
-            which pages and sections you view, how far you scroll, what you click, how long you stay, and which website or link brought
-            you here. Clarity can replay a visit as a recording and show heatmaps; it hides what you type into forms. Both use cookies
-            and handle the data under{" "}
+            With your consent we also use Google Analytics and Microsoft Clarity to understand how people use the site. They record which
+            pages and sections you view, how far you scroll, what you click, which form fields you use (never what you type), how long
+            you stay, and which website or link brought you here. Clarity can replay a visit as a recording and show heatmaps; it hides
+            what you type into forms. Both use cookies and handle the data under{" "}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
               Google&rsquo;s privacy policy
             </a>{" "}
@@ -65,8 +72,10 @@ export default function PrivacyPage() {
               Microsoft&rsquo;s privacy statement
             </a>
             . When you send us a form or book a call, we save the source of your visit (for example &ldquo;Instagram ad&rdquo;) with
-            it, so we know which of our posts and ads work. You can block all of this with your browser&rsquo;s tracking protection or an
-            ad blocker; the site works the same.
+            it, so we know which of our posts and ads work.
+          </p>
+          <p>
+            You can change your choice at any time: <ConsentReset />
           </p>
 
           <h2>Your choices</h2>

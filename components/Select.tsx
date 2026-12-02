@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { ev } from "@/lib/analytics";
 
 // Themed dropdown (replaces the browser's native select menu so it matches the site).
 // Keyboard: Enter/Space/↓ opens, ↑/↓ moves, Enter picks, Esc closes. Submits via a hidden input.
@@ -57,6 +58,8 @@ export default function Select({
     setValue(v);
     setOpen(false);
     onChange?.(v);
+    // the chosen option is one of our own labels (a budget range, years of experience), never free text
+    ev("field_change", { field: name, field_type: "select", option: v.slice(0, 40), page: window.location.pathname });
   }
 
   function onKey(e: React.KeyboardEvent) {

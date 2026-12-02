@@ -3,10 +3,12 @@ import { useState } from "react";
 import type { ZodTypeAny } from "zod";
 import { toFieldErrors, type FieldErrors } from "./validation";
 import { ev } from "./analytics";
+import { consentFlag, newEventId } from "./fbq";
 
 // Validates in the browser with the same schema the API uses, then posts JSON.
-// onSent runs once the server has accepted the form (used for the Meta Pixel events).
-export function useSubmit(endpoint: string, schema: ZodTypeAny, onSent?: () => void) {
+// onSent runs once the server has accepted the form (used for the Meta Pixel events). It gets the event
+// ID the server already used for the Conversions API, so the browser Pixel sends the same one.
+export function useSubmit(endpoint: string, schema: ZodTypeAny, onSent?: (eventId: string) => void) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [formError, setFormError] = useState("");
@@ -38,8 +40,10 @@ export function useSubmit(endpoint: string, schema: ZodTypeAny, onSent?: () => v
     setErrors({});
     setFormError("");
     setState("sending");
+    // one ID for this conversion, shared by the server (Conversions API) and the browser Pixel
+    const metaEventId = newEventId();
     try {
-      const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, metaEventId, metaConsent: consentFlag() }) });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) {
         if (json.errors) setErrors(json.errors);
@@ -48,8 +52,9 @@ export function useSubmit(endpoint: string, schema: ZodTypeAny, onSent?: () => v
         ev("form_failed", { form: endpoint, status: res.status });
         return;
       }
+      ev("form_success", { form: endpoint });
       try {
-        onSent?.();
+        onSent?.(metaEventId);
       } catch {
         // tracking must never block the thank-you message
       }
@@ -57,6 +62,7 @@ export function useSubmit(endpoint: string, schema: ZodTypeAny, onSent?: () => v
     } catch {
       setFormError("Couldn't send right now. Check your connection and try again.");
       setState("failed");
+      ev("form_failed", { form: endpoint, status: 0 });
     }
   }
 

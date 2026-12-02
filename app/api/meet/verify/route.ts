@@ -2,13 +2,14 @@ import { NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "crypto";
 import { MEET_PRICE_PAISE, calLink, meetBookingUrl, razorpayKeys } from "@/lib/meet";
 import { sendToSheet } from "@/lib/sheet";
+import { sendConversion } from "@/lib/metaCapi";
 
 // Checks Razorpay's signature; only a genuine, paid order gets the booking link.
 export async function POST(req: Request) {
   const keys = razorpayKeys();
   if (!keys) return NextResponse.json({ ok: false, error: "Payments are not set up." }, { status: 503 });
 
-  const b = (await req.json().catch(() => null)) as { orderId?: string; paymentId?: string; signature?: string; name?: string } | null;
+  const b = (await req.json().catch(() => null)) as { orderId?: string; paymentId?: string; signature?: string; name?: string; metaEventId?: unknown; metaConsent?: unknown } | null;
   if (!b?.orderId || !b.paymentId || !b.signature) return NextResponse.json({ ok: false, error: "Missing payment details." }, { status: 400 });
 
   const expected = createHmac("sha256", keys.secret).update(`${b.orderId}|${b.paymentId}`).digest("hex");
@@ -20,6 +21,8 @@ export async function POST(req: Request) {
   console.log("[meet] paid", b.orderId, b.paymentId);
   // The payer's mobile and email come from Razorpay itself (its checkout asks for them).
   const payer = await fetchPayer(b.paymentId, keys);
+  // the payment counts as a Purchase in Meta (only with the visitor's consent; never blocks the booking)
+  const capi = sendConversion(req, { name: "Purchase", id: b.metaEventId, consent: b.metaConsent, email: payer.email, phone: payer.contact, custom: { value: MEET_PRICE_PAISE / 100, currency: "INR", content_name: "Strategy call" } });
   await sendToSheet("meet", {
     paymentId: b.paymentId,
     name: String(b.name || "").replace(/\s+/g, " ").trim().slice(0, 80),
@@ -29,6 +32,7 @@ export async function POST(req: Request) {
     email: payer.email,
     method: payer.method,
   });
+  await capi;
   // With Cal.com set up, the booking calendar opens inside the site (one booking, then a confirmation).
   const cal = calLink();
   if (cal) return NextResponse.json({ ok: true, calLink: cal, email: payer.email, paymentId: b.paymentId });

@@ -2074,3 +2074,24 @@ html.cv main > .statement,html.cv main > .sv-host,html.cv main > .process,html.c
 @media (max-width:700px) and (orientation:portrait) and (max-height:700px){
   .hero-panel .reel video,.hero-panel .reel-video{object-position:50% 20%}
 }
+
+/* ───── cookie notice (components/ConsentBanner.tsx) ───── */
+.cookie{position:fixed;z-index:85;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:560px;
+  display:flex;align-items:center;gap:18px;padding:16px 16px 16px 20px;border-radius:16px;background:#141414;color:var(--paper);
+  border:1px solid var(--line-2);box-shadow:0 18px 50px rgba(0,0,0,.5);animation:cookieIn .5s cubic-bezier(.2,.8,.2,1) both}
+.cookie p{margin:0;font-size:13px;line-height:1.5;color:var(--soft)}
+.cookie p a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.cookie-btns{display:flex;gap:8px;flex:none}
+.cookie button{height:40px;padding:0 18px;border-radius:999px;font:600 11px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cookie-no{background:transparent;color:var(--paper);border:1px solid var(--line-2)}
+.cookie-no:hover{border-color:var(--paper)}
+.cookie-yes{background:var(--paper);color:var(--ink);border:1px solid var(--paper)}
+.cookie-yes:hover{background:var(--lime);border-color:var(--lime)}
+.cookie button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@keyframes cookieIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:560px){
+  .cookie{flex-direction:column;align-items:stretch;gap:12px;padding:16px}
+  .cookie-btns button{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.cookie{animation:none}}
+.linkish{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import TLink from "@/components/TLink";
 import Footer from "@/components/Footer";
 import { Arrow } from "@/components/Icons";
+
+// A missing page must not be indexed or claim to be the home page.
+export const metadata: Metadata = { title: "Page not found", robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return (

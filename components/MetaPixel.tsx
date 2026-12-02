@@ -1,40 +1,64 @@
 "use client";
-import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PIXEL_ID } from "@/lib/fbq";
+import { getConsent, onConsent } from "@/lib/consent";
+import { newEventId, toServer } from "@/lib/metaEvents";
 
-// Meta Pixel. The base code sends the first PageView; every later page change in the app sends one more.
+// Meta Pixel, loaded only after the visitor accepts cookies. Every page view (the first one and each
+// page change inside the site) goes to the Pixel and to our server with the same event ID, so the
+// Conversions API copy and the browser copy count as one.
+type Fbq = ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue: unknown[][]; push: unknown; loaded: boolean; version: string };
+
+// Meta's base code, run from here instead of an inline script so it can wait for consent.
+function loadPixel() {
+  if (window.fbq || !PIXEL_ID) return;
+  const n = function (...args: unknown[]) {
+    if (n.callMethod) n.callMethod(...args);
+    else n.queue.push(args);
+  } as Fbq;
+  n.push = n;
+  n.loaded = true;
+  n.version = "2.0";
+  n.queue = [];
+  window.fbq = n;
+  (window as unknown as { _fbq?: Fbq })._fbq = n;
+  const t = document.createElement("script");
+  t.async = true;
+  t.src = "https://connect.facebook.net/en_US/fbevents.js";
+  document.head.appendChild(t);
+  n("init", PIXEL_ID);
+}
+
+function pageView() {
+  const id = newEventId();
+  try {
+    window.fbq?.("track", "PageView", {}, { eventID: id });
+  } catch {
+    /* tracking must never break the site */
+  }
+  toServer("PageView", id);
+}
+
 export default function MetaPixel() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const first = useRef(true);
+  const [on, setOn] = useState(false);
+  const last = useRef("");
 
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    window.fbq?.("track", "PageView");
-  }, [pathname, searchParams]);
+    setOn(getConsent() === "granted");
+    return onConsent((v) => setOn(v === "granted"));
+  }, []);
 
-  if (!PIXEL_ID) return null;
+  useEffect(() => {
+    if (!on) return;
+    const key = pathname + "?" + (searchParams?.toString() || "");
+    if (key === last.current) return;
+    last.current = key;
+    loadPixel();
+    pageView();
+  }, [on, pathname, searchParams]);
 
-  return (
-    <>
-      <Script id="meta-pixel" strategy="afterInteractive">{`
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','${PIXEL_ID}');
-fbq('track','PageView');
-`}</Script>
-      <noscript>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img height="1" width="1" style={{ display: "none" }} alt="" src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`} />
-      </noscript>
-    </>
-  );
+  return null;
 }
