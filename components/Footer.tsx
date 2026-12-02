@@ -83,6 +83,9 @@ export default function Footer() {
             <h5>Explore</h5>
             <TLink href="/">Home</TLink>
             <TLink href="/projects">Projects</TLink>
+            <TLink href="/services">Services</TLink>
+            <TLink href="/about">About</TLink>
+            <TLink href="/guides/ai-ad-films">AI ad film guide</TLink>
             <TLink href="/join-the-crew">Join the Crew</TLink>
             <TLink href="/contact">Contact</TLink>
           </div>

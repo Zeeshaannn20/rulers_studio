@@ -13,6 +13,7 @@ export const HEADER_STYLE: "editorial" | "agency" | "minimal" = "editorial";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
+  { href: "/services", label: "Services" },
   { href: "/join-the-crew", label: "Join the Crew" },
   { href: "/contact", label: "Contact" },
 ];

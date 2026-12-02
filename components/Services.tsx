@@ -34,6 +34,9 @@ export default function Services() {
                 <div className="acc-body">
                   <div>
                     <p>{s.body}</p>
+                    <TLink className="acc-more" href={`/services/${s.slug}`}>
+                      More about {s.title} <Arrow />
+                    </TLink>
                   </div>
                 </div>
               </div>

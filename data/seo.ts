@@ -4,6 +4,8 @@
 import { SITE, SERVICES } from "./site";
 import type { Project } from "./projects";
 import type { Role } from "./roles";
+import { WRITEUPS } from "./writeups";
+import { FOUNDED, TEAM } from "./team";
 
 export const BASE = SITE.url.replace(/\/$/, "");
 export const abs = (path = "/") => (path.startsWith("http") ? path : BASE + (path.startsWith("/") ? path : "/" + path));
@@ -65,7 +67,11 @@ export function orgSchema() {
         description: HOME_DESC,
         slogan: SITE.tagline.replace(/\.$/, ""),
         areaServed: "Worldwide",
-        sameAs: [SITE.instagram, SITE.linkedin, SITE.x, SITE.youtube].filter(Boolean),
+        sameAs: [SITE.instagram, SITE.linkedin, SITE.x, SITE.youtube, "https://www.facebook.com/rulersstudio"].filter(Boolean),
+        email: SITE.email,
+        foundingDate: FOUNDED,
+        founder: TEAM.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role })),
+        contactPoint: { "@type": "ContactPoint", contactType: "sales", email: SITE.email, url: abs("/contact"), availableLanguage: ["English", "Hindi"] },
         knowsAbout: ["AI video production", "AI ad films", "AI commercials", "AI product videos", "AI brand stories", "UGC ads", "Generative AI filmmaking"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -97,9 +103,11 @@ export function breadcrumbs(items: { name: string; path: string }[]) {
   };
 }
 
-export const projectLabel = (p: Project) => `${p.name} ${p.typeTag}${p.isConcept ? " (Concept)" : ""}`;
+// "Automotive Film" + "AI Ad Film" would read twice, so a trailing "Film" in the name is dropped here
+export const projectLabel = (p: Project) => `${p.name.replace(/ Film$/, "")} ${p.typeTag}${p.isConcept ? " (Concept)" : ""}`;
 
 export function projectDescription(p: Project) {
+  if (WRITEUPS[p.slug]) return WRITEUPS[p.slug].summary;
   const kind = p.typeTag.replace("Ad Film", "ad film").replace("Short Film", "short film").replace("UGC Ad", "UGC ad").replace("AI Avatar", "AI avatar video");
   const concept = p.isConcept ? "a concept " : "an ";
   return `${p.name}: ${concept}${kind}${p.industry ? ` for ${p.industry.toLowerCase()}` : ""}, made with generative AI by Rulers Studio, an AI video production studio.`;
@@ -188,10 +196,25 @@ export const FAQS: { q: string; a: string }[] = [
   },
 ];
 
-export function faqSchema() {
+export function faqSchema(items: { q: string; a: string }[] = FAQS) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+// A service page: what it is, who provides it, and the FAQ on the page.
+export function serviceSchema(s: { slug: string; name: string; h1: string; description: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": abs(`/services/${s.slug}#service`),
+    name: s.h1.charAt(0).toUpperCase() + s.h1.slice(1),
+    serviceType: s.name,
+    description: s.description,
+    url: abs(`/services/${s.slug}`),
+    areaServed: "Worldwide",
+    provider: { "@id": ORG_ID },
   };
 }

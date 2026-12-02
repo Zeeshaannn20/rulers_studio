@@ -1,5 +1,6 @@
 import { PAGE_PROJECTS } from "@/data/projects";
 import { OPEN_ROLES } from "@/data/roles";
+import { SERVICE_PAGES } from "@/data/services";
 import { BASE, PUBLISHED, abs, projectDescription, projectLabel } from "@/data/seo";
 
 // Served as /sitemap.xml (a route handler instead of app/sitemap.ts: Next's metadata loader
@@ -13,6 +14,10 @@ export function GET() {
   const pages: { path: string; priority: string; freq: string; extra?: string }[] = [
     { path: "/", priority: "1.0", freq: "weekly" },
     { path: "/projects", priority: "0.9", freq: "weekly" },
+    { path: "/services", priority: "0.9", freq: "monthly" },
+    ...SERVICE_PAGES.map((s) => ({ path: `/services/${s.slug}`, priority: "0.9", freq: "monthly" })),
+    { path: "/about", priority: "0.7", freq: "monthly" },
+    { path: "/guides/ai-ad-films", priority: "0.8", freq: "monthly" },
     { path: "/contact", priority: "0.8", freq: "monthly" },
     { path: "/join-the-crew", priority: "0.7", freq: "weekly" },
     ...PAGE_PROJECTS.map((p) => ({

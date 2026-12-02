@@ -33,21 +33,25 @@ export const SERVICES = [
   {
     no: "(01)",
     title: "AI Ad Creatives",
+    slug: "ai-ad-films",
     body: "Cinematic brand ads, made without a shoot. Our writers, AI directors and AI artists plan every shot like a real production. This is not one-click generation. Every frame is directed, refined and approved so it doesn't look like AI.",
   },
   {
     no: "(02)",
     title: "AI Product Videos",
+    slug: "ai-product-videos",
     body: "Your product as the hero: launch films, close-ups and packshots for ads, websites and marketplaces, made from your product photos.",
   },
   {
     no: "(03)",
     title: "AI Brand Stories",
+    slug: "ai-brand-stories",
     body: "Films about why your brand exists: founder stories, origin stories and the feeling behind the product, for launches and campaigns.",
   },
   {
     no: "(04)",
     title: "UGC Ads",
+    slug: "ugc-ads",
     body: "Creator-style reels that feel native to Instagram and Meta ads. Built to stop the scroll and convert, without hiring a creator for every variation.",
   },
 ];
