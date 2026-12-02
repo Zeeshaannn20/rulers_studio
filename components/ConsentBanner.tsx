@@ -4,6 +4,7 @@ import TLink from "./TLink";
 import { getConsent, setConsent } from "@/lib/consent";
 
 // Small card at the bottom of the screen until the visitor chooses. It does not block the page.
+// Tracking runs unless they tap Decline (lib/consent.ts).
 export default function ConsentBanner() {
   const [show, setShow] = useState(false);
 
@@ -23,7 +24,7 @@ export default function ConsentBanner() {
   return (
     <div className="cookie" role="region" aria-label="Cookie choice">
       <p>
-        We use cookies to see which pages and ads bring people to us. Nothing you type is recorded.{" "}
+        We use cookies to see which pages and ads bring people to us. Nothing you type is recorded. Decline turns this off.{" "}
         <TLink href="/privacy">Privacy policy</TLink>
       </p>
       <div className="cookie-btns">

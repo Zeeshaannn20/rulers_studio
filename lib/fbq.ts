@@ -1,5 +1,5 @@
 import { ev } from "./analytics";
-import { whenAllowed, getConsent } from "./consent";
+import { whenAllowed, trackingAllowed } from "./consent";
 import { newEventId, toServer, type MetaCustom } from "./metaEvents";
 
 // Meta Pixel helpers. Never put a name, email or phone number in the params.
@@ -15,8 +15,8 @@ export const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "16146873640308
 
 export { newEventId };
 
-// "1" when the visitor accepted tracking. Sent with a form so the server knows it may tell Meta.
-export const consentFlag = () => (getConsent() === "granted" ? "1" : "0");
+// "1" unless the visitor declined tracking. Sent with a form so the server knows it may tell Meta.
+export const consentFlag = () => (trackingAllowed() ? "1" : "0");
 
 // The same conversion in Google Analytics' own names, so GA4 reports leads and bookings by traffic source.
 const GA_NAME: Record<string, string> = {
@@ -30,7 +30,7 @@ const GA_NAME: Record<string, string> = {
 
 // One Meta event: the browser Pixel, and (for standard events) the same event ID to our server for
 // the Conversions API, so Meta counts it once. Pass eventId when the server already sent this event
-// (form routes do that for Lead, Purchase and SubmitApplication). Waits for consent; dropped if declined.
+// (form routes do that for Lead, Purchase and SubmitApplication). Dropped if the visitor declined.
 export function track(event: string, params: MetaCustom & Record<string, unknown> = {}, custom = false, eventId?: string) {
   const eventID = eventId || newEventId();
   whenAllowed(() => {

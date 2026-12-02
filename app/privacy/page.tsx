@@ -44,11 +44,11 @@ export default function PrivacyPage() {
           <h2>Analytics and advertising</h2>
           <p>
             We use Vercel Analytics to count visits. It does not use cookies or identify you and runs for everyone. Everything else in
-            this section runs only if you tap <strong>Accept</strong> in the cookie notice. If you tap Decline, none of it loads and
-            nothing about your visit is sent to Meta, Google or Microsoft.
+            this section runs from your first visit, and the cookie notice tells you about it. If you tap <strong>Decline</strong>, it
+            stops at once: nothing more about your visit is sent to Meta, Google or Microsoft, and none of it loads on later visits.
           </p>
           <p>
-            With your consent we use the Meta Pixel, a small piece of code from Meta (Facebook and Instagram). It tells Meta when someone
+            Unless you decline, we use the Meta Pixel, a small piece of code from Meta (Facebook and Instagram). It tells Meta when someone
             views a page, contacts us, sends a form, or starts or completes a payment, so we can measure our ads and show them to people
             likely to be interested. Our server also sends the same events to Meta directly (Meta&rsquo;s Conversions API), with your IP
             address, browser type and Meta&rsquo;s own cookies. When you send a form or pay for a call, it adds your email address and
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
             , and you can control ads based on it in your Facebook or Instagram ad settings.
           </p>
           <p>
-            With your consent we also use Google Analytics and Microsoft Clarity to understand how people use the site. They record which
+            Unless you decline, we also use Google Analytics and Microsoft Clarity to understand how people use the site. They record which
             pages and sections you view, how far you scroll, what you click, which form fields you use (never what you type), how long
             you stay, and which website or link brought you here. Clarity can replay a visit as a recording and show heatmaps; it hides
             what you type into forms. Both use cookies and handle the data under{" "}

@@ -2,10 +2,11 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PIXEL_ID } from "@/lib/fbq";
-import { getConsent, onConsent } from "@/lib/consent";
+import { onConsent, trackingAllowed } from "@/lib/consent";
 import { newEventId, toServer } from "@/lib/metaEvents";
 
-// Meta Pixel, loaded only after the visitor accepts cookies. Every page view (the first one and each
+// Meta Pixel, loaded from the first visit unless the visitor declined (then it never loads, and a
+// decline during the visit tells the Pixel to stop at once). Every page view (the first one and each
 // page change inside the site) goes to the Pixel and to our server with the same event ID, so the
 // Conversions API copy and the browser copy count as one.
 type Fbq = ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue: unknown[][]; push: unknown; loaded: boolean; version: string };
@@ -47,8 +48,17 @@ export default function MetaPixel() {
   const last = useRef("");
 
   useEffect(() => {
-    setOn(getConsent() === "granted");
-    return onConsent((v) => setOn(v === "granted"));
+    setOn(trackingAllowed());
+    return onConsent((v) => {
+      setOn(v !== "denied");
+      if (v === "denied") {
+        try {
+          window.fbq?.("consent", "revoke");
+        } catch {
+          /* ignore */
+        }
+      }
+    });
   }, []);
 
   useEffect(() => {

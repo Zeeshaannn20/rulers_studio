@@ -1,11 +1,11 @@
-// Visitor consent for tracking (Meta Pixel and Conversions API, Google Analytics, Clarity).
-// Nothing that tracks a visitor runs until they tap Accept. Anything the site wants to record
-// before they decide waits in a short queue: it is sent if they accept and thrown away if they decline.
+// Visitor choice for tracking (Meta Pixel and Conversions API, Google Analytics, Clarity).
+// Tracking runs from the first visit and a notice tells the visitor about it. If they tap Decline,
+// everything stops at once: no more events, the Pixel, GA4 and Clarity are told to stop, and their
+// choice is remembered so nothing loads on later visits.
 export type Consent = "granted" | "denied" | null;
 
 const KEY = "rs_consent";
 const EVENT = "rs:consent";
-const waiting: (() => void)[] = [];
 let memo: Consent | undefined;
 
 export function getConsent(): Consent {
@@ -20,27 +20,22 @@ export function getConsent(): Consent {
   return memo;
 }
 
+// true unless the visitor declined
+export const trackingAllowed = () => typeof window !== "undefined" && getConsent() !== "denied";
+
 export function setConsent(v: "granted" | "denied") {
   memo = v;
   try {
     window.localStorage.setItem(KEY, v);
+    // a decline also forgets where they first came from
+    if (v === "denied") window.localStorage.removeItem("rs_first");
   } catch {
     /* private mode: the choice lasts for this visit */
-  }
-  const queued = waiting.splice(0);
-  if (v === "granted") {
-    for (const fn of queued) {
-      try {
-        fn();
-      } catch {
-        /* tracking must never break the site */
-      }
-    }
   }
   window.dispatchEvent(new CustomEvent(EVENT, { detail: v }));
 }
 
-// Forget the choice so the notice asks again (the page reloads so nothing already loaded keeps running).
+// Forget the choice so the notice asks again (the page reloads so nothing keeps running half way).
 export function resetConsent() {
   memo = null;
   try {
@@ -51,16 +46,14 @@ export function resetConsent() {
   window.location.reload();
 }
 
-// Runs fn now if the visitor accepted, later if they accept, never if they declined.
+// Runs fn unless the visitor declined.
 export function whenAllowed(fn: () => void) {
-  const c = getConsent();
-  if (c === "granted") {
-    try {
-      fn();
-    } catch {
-      /* ignore */
-    }
-  } else if (c === null && waiting.length < 150) waiting.push(fn);
+  if (!trackingAllowed()) return;
+  try {
+    fn();
+  } catch {
+    /* tracking must never break the site */
+  }
 }
 
 export function onConsent(cb: (v: Consent) => void) {

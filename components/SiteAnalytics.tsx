@@ -2,9 +2,9 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CLARITY_ID, GA_ID, captureTouch, ev, initTrackers, tag } from "@/lib/analytics";
+import { CLARITY_ID, GA_ID, captureTouch, ev, initTrackers, stopTrackers, tag } from "@/lib/analytics";
 import { track } from "@/lib/fbq";
-import { getConsent, onConsent } from "@/lib/consent";
+import { onConsent, trackingAllowed } from "@/lib/consent";
 
 // Readable names for the home page sections (other pages fall back to the section's own class or id).
 const SECTION_NAMES: [string, string][] = [
@@ -46,14 +46,14 @@ const clean = (s: string | null | undefined, max = 60) => (s || "").replace(/\s+
 // and the exact section and scroll depth when someone leaves.
 export default function SiteAnalytics() {
   const pathname = usePathname();
-  // Google Analytics and Clarity load only after the visitor accepts cookies
+  // Google Analytics and Clarity load unless the visitor declined
   const [allowed, setAllowed] = useState(false);
   const abandonRef = useRef<() => void>();
   useEffect(() => {
-    setAllowed(getConsent() === "granted");
+    setAllowed(trackingAllowed());
     return onConsent((v) => {
-      setAllowed(v === "granted");
-      if (v === "granted") initTrackers();
+      setAllowed(v !== "denied");
+      if (v === "denied") stopTrackers();
     });
   }, []);
 

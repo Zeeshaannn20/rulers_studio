@@ -39,28 +39,39 @@ const fb = (page) => page.evaluate(() => window.__fb || []);
 (async () => {
   const browser = await chromium.launch();
 
-  // ── 1. Decline: nothing tracks ─────────────────────────────────────────────
+  // ── 1. Decline: tracking stops at once and stays off ──────────────────────
   await mreset();
   {
     const { ctx, page, ext, track, errors } = await newPage(browser);
     await page.goto(SITE + "/?utm_source=meta&utm_campaign=x", { waitUntil: "networkidle" });
     await page.waitForSelector(".cookie", { timeout: 6000 });
     ok("banner appears for a new visitor", true);
+    ok("before any choice: Pixel already running", (await fb(page)).some((c) => c[1] === "PageView"));
     await page.click(".cookie-no");
+    await sleep(1800); // let anything sent before the click finish
+    const fbBefore = (await fb(page)).length;
+    const dlBefore = await page.evaluate(() => (window.dataLayer || []).length);
+    const trackBefore = track.length;
+    const hitsBefore = (await mlog()).hits;
     await page.mouse.wheel(0, 2500); await sleep(800);
     await page.click("a[href='/projects']").catch(() => {});
     await sleep(2500);
-    const fbCalls = await fb(page);
-    const hasFbq = await page.evaluate(() => typeof window.fbq);
-    const layer = await page.evaluate(() => (window.dataLayer || []).length);
-    ok("decline: Meta Pixel never loads", hasFbq === "undefined" && !ext.some((u) => u.includes("facebook")), `fbq=${hasFbq}`);
-    ok("decline: GA4 and Clarity never load", layer === 0 && !ext.some((u) => /googletagmanager|clarity/.test(u)), `dataLayer=${layer}`);
-    ok("decline: no /api/track requests", track.length === 0, `${track.length}`);
-    ok("decline: nothing reached Meta server side", (await mlog()).hits === 0);
+    const fbAfter = await fb(page);
+    const newFb = fbAfter.slice(fbBefore).filter((c) => c[0] !== "consent");
+    ok("decline: Pixel told to stop (consent revoke)", fbAfter.some((c) => c[0] === "consent" && c[1] === "revoke"));
+    ok("decline: no Pixel events after Decline", newFb.length === 0, JSON.stringify(newFb).slice(0, 150));
+    const dlNew = await page.evaluate((n) => (window.dataLayer || []).slice(n).map((a) => Array.from(a)), dlBefore);
+    ok("decline: no GA4 events after Decline (only the consent update)", dlNew.every((a) => a[0] === "consent"), JSON.stringify(dlNew).slice(0, 150));
+    ok("decline: no /api/track requests after Decline", track.length === trackBefore, `${track.length - trackBefore}`);
+    ok("decline: nothing more reached Meta server side", (await mlog()).hits === hitsBefore);
     ok("decline: choice remembered", await page.evaluate(() => localStorage.getItem("rs_consent")) === "denied");
-    ok("decline: no first-touch kept across visits", await page.evaluate(() => localStorage.getItem("rs_first")) === null);
+    ok("decline: first-touch forgotten", await page.evaluate(() => localStorage.getItem("rs_first")) === null);
+    await mreset();
+    const extBefore = ext.length;
     await page.reload({ waitUntil: "networkidle" }); await sleep(3000);
     ok("decline: banner does not ask again", (await page.$(".cookie")) === null);
+    ok("decline, next visit: Pixel, GA4 and Clarity never load", (await page.evaluate(() => typeof window.fbq)) === "undefined" && !ext.slice(extBefore).some((u) => /facebook|googletagmanager|clarity/.test(u)) && (await page.evaluate(() => (window.dataLayer || []).length)) === 0);
+    ok("decline, next visit: nothing reached Meta", (await mlog()).hits === 0);
     ok("decline: no page errors", errors.length === 0, errors.join(" | ").slice(0, 200));
     await ctx.close();
   }
@@ -75,13 +86,14 @@ const fb = (page) => page.evaluate(() => window.__fb || []);
     await page.mouse.wheel(0, 1800); await sleep(1200);
     await page.waitForSelector(".cookie", { timeout: 6000 });
     const before = await page.evaluate(() => (window.dataLayer || []).length);
+    await sleep(1500);
     await page.click(".cookie-yes");
-    await sleep(2600);
+    await sleep(1200);
     const calls = await fb(page);
     const init = calls.find((c) => c[0] === "init");
     const pv = calls.filter((c) => c[0] === "track" && c[1] === "PageView");
     ok("accept: Pixel loads and inits with the site Pixel ID", init && init[1] === "1614687364030894", JSON.stringify(init));
-    ok("accept: exactly one browser PageView on landing", pv.length === 1, `${pv.length}`);
+    ok("accept: still exactly one browser PageView on landing (no repeat on Accept)", pv.length === 1, `${pv.length}`);
     const pvId = pv[0]?.[3]?.eventID;
     const server = await metaEvents();
     const spv = server.filter((e) => e.event_name === "PageView");
@@ -92,7 +104,7 @@ const fb = (page) => page.evaluate(() => window.__fb || []);
     ok("CAPI payload: no email/phone on a page view", !s0.user_data?.em && !s0.user_data?.ph);
     ok("CAPI request: token sent, Graph version v26.0, Pixel in path", s0._tok && s0._ver === "v26.0" && s0._pix === "1614687364030894", `${s0._ver} ${s0._pix}`);
     const layer = await dl(page);
-    ok("accept: events from before the choice were kept and sent", before === 0 && layer.some((e) => e.name === "section_view"), `before=${before}, after=${layer.length}`);
+    ok("no choice yet: GA4 events already flowing (tracked unless declined)", before > 0 && layer.some((e) => e.name === "section_view"), `before=${before}, after=${layer.length}`);
     ok("GA4 + Clarity scripts load after accept", ext.some((u) => u.includes("googletagmanager")) && ext.some((u) => u.includes("clarity.ms")));
     const first = JSON.parse(await page.evaluate(() => localStorage.getItem("rs_first") || sessionStorage.getItem("rs_first_visit") || "null"));
     ok("attribution: UTM source/campaign captured", first && first.source === "meta" && first.campaign === "launch1", JSON.stringify(first));

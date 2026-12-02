@@ -2,9 +2,9 @@
 // (heatmaps, scroll maps, session recordings). Both switch on only when their ID is set in Vercel:
 //   NEXT_PUBLIC_GA_ID       e.g. G-XXXXXXXXXX
 //   NEXT_PUBLIC_CLARITY_ID  e.g. abcd1234ef
-// Never put a name, email or phone number in any event. Nothing is sent until the visitor accepts
-// tracking in the cookie banner (lib/consent.ts); events from before that wait, and are dropped on decline.
-import { getConsent, whenAllowed } from "./consent";
+// Never put a name, email or phone number in any event. Nothing is sent once the visitor taps
+// Decline in the cookie notice (lib/consent.ts).
+import { trackingAllowed, whenAllowed } from "./consent";
 
 declare global {
   interface Window {
@@ -22,7 +22,7 @@ type Params = Record<string, string | number | boolean | undefined>;
 // Queues for GA4 and Clarity, so events fired before their scripts finish loading are kept, in order.
 let ready = false;
 export function initTrackers() {
-  if (ready || typeof window === "undefined" || getConsent() !== "granted") return;
+  if (ready || typeof window === "undefined" || !trackingAllowed()) return;
   ready = true;
   if (GA_ID && !window.gtag) {
     window.dataLayer = window.dataLayer || [];
@@ -37,6 +37,22 @@ export function initTrackers() {
       (c.q = c.q || []).push(args);
     } as ((...args: unknown[]) => void) & { q?: unknown[][] };
     window.clarity = c;
+  }
+}
+
+// The visitor tapped Decline during the visit: tell GA4 and Clarity to stop and drop their cookies.
+export function stopTrackers() {
+  if (typeof window === "undefined") return;
+  try {
+    if (GA_ID) (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true;
+    window.gtag?.("consent", "update", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  } catch {
+    /* ignore */
+  }
+  try {
+    window.clarity?.("consent", false);
+  } catch {
+    /* ignore */
   }
 }
 
@@ -129,8 +145,8 @@ function store(kind: "local" | "session") {
 export function captureTouch(): { first: Touch; last: Touch } {
   const now = readTouch();
   const ss = store("session");
-  // the first touch is kept across visits only if the visitor accepted cookies; otherwise for this visit
-  const keep = getConsent() === "granted" ? store("local") : ss;
+  // the first touch is kept across visits unless the visitor declined; then for this visit only
+  const keep = trackingAllowed() ? store("local") : ss;
   const firstKey = keep === ss ? "rs_first_visit" : "rs_first";
   let first: Touch | null = null;
   let last: Touch | null = null;
