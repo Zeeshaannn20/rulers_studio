@@ -110,7 +110,7 @@ export async function sendConversion(
   if (ev.consent !== "1") return { sent: false, reason: "no_consent" };
   const id = typeof ev.id === "string" && /^[\w-]{8,64}$/.test(ev.id) ? ev.id : "";
   if (!id) return { sent: false, reason: "no_event_id" };
-  const src = ev.sourceUrl || req.headers.get("referer") || process.env.NEXT_PUBLIC_SITE_URL || "https://rulersstudio.com";
+  const src = ev.sourceUrl || req.headers.get("referer") || process.env.NEXT_PUBLIC_SITE_URL || "https://www.rulersstudio.com";
   return sendToMeta(
     [
       {

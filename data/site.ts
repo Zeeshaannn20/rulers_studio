@@ -4,7 +4,9 @@ export const SHOW_INTRO = false;
 // Studio-wide copy and contact details (from the Developer Brief / Studio Profile).
 export const SITE = {
   name: "Rulers Studio",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://rulersstudio.com",
+  // Vercel serves the site on www (the bare domain redirects there), so every canonical link,
+  // sitemap entry and schema URL must use www too. Do not set NEXT_PUBLIC_SITE_URL to the bare domain.
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.rulersstudio.com",
   tagline: "We make films brands remember.", // [confirm] final tagline
   description: "We make films brands remember: AI ad creatives, product videos, brand stories and UGC ads.",
   email: "business@rulersstudio.com",
