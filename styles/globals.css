@@ -2151,3 +2151,32 @@ html.cv main > .statement,html.cv main > .sv-host,html.cv main > .process,html.c
 .svc-more .lede a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 .svc-time{margin:6px 0 0;color:var(--paper);font:600 12px/1.6 var(--caps);letter-spacing:.14em;text-transform:uppercase}
 .svc-time::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:10px;vertical-align:1px}
+
+/* ───── traditional shoot vs Rulers Studio (components/ShootVsStudio.tsx) ───── */
+.vs{padding-bottom:clamp(48px,7vw,100px)}
+.vs h2,.vs h3{color:var(--paper);font:600 clamp(20px,1.8vw,26px)/1.2 var(--display);letter-spacing:-.02em;margin:0 0 20px}
+.vs-inline{padding:10px 0 0}
+.vs-scroll{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vs-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;color:var(--soft)}
+.vs-table th,.vs-table td{text-align:left;vertical-align:top;padding:16px 20px;border-top:1px solid var(--line)}
+.vs-table thead th{border-top:0;color:var(--paper);font:600 11px/1.6 var(--caps);letter-spacing:.14em;text-transform:uppercase}
+.vs-table tbody th{color:var(--mute);font:600 11px/1.9 var(--caps);letter-spacing:.14em;text-transform:uppercase;width:16%}
+.vs-table td{width:42%}
+.vs-table .vs-us{color:var(--paper);background:rgba(216,255,0,.04)}
+.vs-table thead .vs-us{color:var(--lime)}
+@media (max-width:640px){
+  .vs-table thead{display:none}
+  .vs-table,.vs-table tbody,.vs-table tr,.vs-table th,.vs-table td{display:block;width:auto}
+  .vs-table tr{border-top:1px solid var(--line);padding:14px 16px}
+  .vs-table tr:first-child{border-top:0}
+  .vs-table th,.vs-table td{border:0;padding:4px 0}
+  .vs-table td::before{content:attr(data-label);display:block;color:var(--mute);font:600 10px/1.8 var(--caps);letter-spacing:.14em;text-transform:uppercase}
+  .vs-table td.vs-us{background:none}
+  .vs-table td.vs-us::before{color:var(--lime)}
+}
+
+/* contact form requirement chips on phones: one even, full-width column instead of a ragged wrap */
+@media (max-width:600px){
+  .chips{display:grid;grid-template-columns:1fr;gap:8px}
+  .fld .chip{width:100%;justify-content:flex-start;height:46px}
+}

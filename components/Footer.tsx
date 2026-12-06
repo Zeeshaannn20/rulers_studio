@@ -75,9 +75,6 @@ export default function Footer() {
           <div className="fx-credit">
             <h5>The studio</h5>
             <p>AI film studio for brands. AI ad creatives, product videos, brand stories and UGC ads.</p>
-            <span className="fx-open">
-              <b /> Booking new projects
-            </span>
           </div>
           <div className="fx-credit">
             <h5>Explore</h5>

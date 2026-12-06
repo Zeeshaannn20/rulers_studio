@@ -31,7 +31,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "AI Ad Film Production and AI Commercials",
     description: "AI ad film makers for brands worldwide: cinematic AI commercials written, directed and finished like real productions, without a physical shoot.",
     intro: [
-      "An AI ad film is a brand commercial made with generative AI instead of cameras, sets and crew. The story, characters and locations are real creative work; only the shoot is replaced.",
+      "An AI ad film (also called an AI generated ad or AI commercial) is a brand commercial made with generative AI instead of cameras, sets and crew. The story, characters and locations are real creative work; only the shoot is replaced.",
       "At Rulers Studio, our AI ad film makers (writers, an AI director and AI artists) plan every shot the way a production house would. The result plays like a real commercial, and it is delivered in days instead of the weeks a traditional shoot needs.",
     ],
     timeline: "Brief to final film in 7 days.",

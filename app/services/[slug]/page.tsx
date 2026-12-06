@@ -5,6 +5,7 @@ import TLink from "@/components/TLink";
 import Footer from "@/components/Footer";
 import Faq from "@/components/Faq";
 import ProjectGrid from "@/components/ProjectGrid";
+import ShootVsStudio from "@/components/ShootVsStudio";
 import JsonLd from "@/components/JsonLd";
 import { Arrow } from "@/components/Icons";
 import { PROCESS_STEPS, SERVICE_PAGES, getServicePage } from "@/data/services";
@@ -83,6 +84,8 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
           </ul>
         </div>
       </section>
+
+      {s.timeline && <ShootVsStudio />}
 
       <section className="wrap svc-page svc-steps">
         <h2>How we make it</h2>

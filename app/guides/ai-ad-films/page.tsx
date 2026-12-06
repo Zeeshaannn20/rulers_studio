@@ -4,6 +4,7 @@ import TLink from "@/components/TLink";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { Arrow } from "@/components/Icons";
+import ShootVsStudio from "@/components/ShootVsStudio";
 import { PROCESS_STEPS } from "@/data/services";
 import { OG_IMAGE, abs, breadcrumbs } from "@/data/seo";
 
@@ -114,6 +115,7 @@ export default function GuidePage() {
           <li>the product has fine mechanical or text details that must be shown perfectly in every frame and cannot be fixed in post production.</li>
         </ul>
         <p>Many brands now mix the two: real footage for the hero moments and AI for the scenes, versions and cut downs around them.</p>
+        <ShootVsStudio inline title="Side by side: a traditional shoot and an AI production" />
 
         <h2 id="cost">What affects the cost</h2>
         <p>Prices vary a lot between studios, so it helps to know what actually drives the effort:</p>
