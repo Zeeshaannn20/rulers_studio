@@ -9,7 +9,7 @@ import { OG_IMAGE, abs, breadcrumbs } from "@/data/seo";
 
 // Pillar guide: the long answer to what brands search before hiring an AI video studio.
 // Service pages and film pages link here, and this page links back to them.
-const TITLE = "AI Ad Films: A Complete Guide for Brands";
+const TITLE = "AI Ad Film Making: A Complete Guide for Brands";
 const DESC = "What an AI ad film is, how it is made, what affects cost and timeline, what to put in a brief, and when a real shoot is still the better choice.";
 const PUBLISHED = "2026-12-02";
 
@@ -58,7 +58,7 @@ export default function GuidePage() {
       />
       <section className="wrap page-head">
         <span className="eyebrow">Guide</span>
-        <Words as="h1" className="h-l" text="AI ad films: a complete guide for brands" immediate />
+        <Words as="h1" className="h-l" text="AI ad film making: a complete guide for brands" immediate />
         <p className="lede svc-page-lede">{DESC}</p>
       </section>
 

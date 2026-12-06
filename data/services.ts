@@ -11,6 +11,7 @@ export type ServicePage = {
   includes: string[];
   goodFor: string[];
   films: string[]; // project slugs shown on the page
+  timeline?: string; // shown under the intro; only claims the site already makes on the home page
   faqs: { q: string; a: string }[];
 };
 
@@ -27,12 +28,13 @@ export const SERVICE_PAGES: ServicePage[] = [
     slug: "ai-ad-films",
     name: "AI Ad Films",
     h1: "AI ad film production",
-    title: "AI Ad Film Production Studio",
-    description: "Cinematic AI ad films and AI commercials for brands worldwide, written, directed and finished like real productions, without a physical shoot.",
+    title: "AI Ad Film Production and AI Commercials",
+    description: "AI ad film makers for brands worldwide: cinematic AI commercials written, directed and finished like real productions, without a physical shoot.",
     intro: [
       "An AI ad film is a brand commercial made with generative AI instead of cameras, sets and crew. The story, characters and locations are real creative work; only the shoot is replaced.",
-      "At Rulers Studio, writers, an AI director and AI artists plan every shot the way a production house would. The result plays like a real commercial, and it is delivered in days instead of the weeks a traditional shoot needs.",
+      "At Rulers Studio, our AI ad film makers (writers, an AI director and AI artists) plan every shot the way a production house would. The result plays like a real commercial, and it is delivered in days instead of the weeks a traditional shoot needs.",
     ],
+    timeline: "Brief to final film in 7 days.",
     includes: [
       "Concept and script, written for your brand and platform",
       "Characters, locations and props designed and kept consistent",
@@ -60,6 +62,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Your product as the hero. We turn product photos into cinematic product films: macro details, splashes, light sweeps and hero packshots that would normally need a studio, a motion control rig and days of setup.",
       "Because there is no physical shoot, you can get several looks, backgrounds and formats of the same product quickly, which is ideal for ads that need constant fresh creative.",
     ],
+    timeline: "Brief to final film in 7 days.",
     includes: [
       "Hero product film built from your product photos",
       "Macro close ups, liquids, light and texture shots",
@@ -79,13 +82,14 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "ai-brand-stories",
     name: "AI Brand Stories",
-    h1: "AI brand story films",
-    title: "AI Brand Story Films for Brands",
-    description: "AI brand story films about why your brand exists: founder stories, origin stories and emotional campaign films, made without a physical shoot.",
+    h1: "AI brand films and brand stories",
+    title: "AI Brand Films and Brand Story Videos",
+    description: "AI brand films about why your brand exists: founder stories, origin stories and emotional campaign films, written and directed without a physical shoot.",
     intro: [
       "A brand story film is about the feeling behind the product: why the brand exists, who it is for, and the moments it is part of. These are the films people remember and share.",
       "With AI, stories that would need many locations, decades of time or a large cast become possible on a brand's budget. We write and direct them like short films, with real characters and real emotion.",
     ],
+    timeline: "Brief to final film in 7 days.",
     includes: [
       "Story development and script",
       "Consistent characters across many scenes and locations",
@@ -112,6 +116,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       "UGC style ads look like content a real person posted, which is why they often outperform polished commercials on Instagram and Meta. The hard part is making enough of them to test.",
       "We make creator style and fashion videos with AI, so you can test many hooks, faces, outfits and settings without booking a creator, a location and a crew for every version.",
     ],
+    timeline: "Brief to final film in 7 days.",
     includes: [
       "Hooks and scripts written for Reels and Meta ads",
       "AI creators, models and presenters kept consistent across videos",
@@ -126,6 +131,32 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Why use AI for UGC ads?", a: "You can make many variations of hooks, faces and settings quickly, which makes testing ads much faster and cheaper than booking creators for every version." },
       { q: "Can you show our real clothes or products?", a: "Yes. We work from your product photos so the outfits and products in the video match what you sell." },
       { q: "Do you deliver captions and different lengths?", a: "Yes. Videos come in vertical format with captions, in the lengths your ads need." },
+    ],
+  },
+  {
+    slug: "ai-micro-dramas",
+    name: "AI Micro Dramas",
+    h1: "AI micro drama production",
+    title: "AI Micro Drama Production",
+    description: "AI micro dramas: vertical, episodic series with a recurring cast and cliffhangers, written, directed and produced end to end with generative AI.",
+    intro: [
+      "Micro dramas are short vertical series made for phones: quick episodes, a small recurring cast, and a cliffhanger at the end of every episode so viewers keep watching.",
+      "Shooting a series means booking the same actors and locations again and again. With AI we build the cast and the world once and keep them consistent across every episode. We have already delivered more than 200 minutes of micro drama episodes.",
+    ],
+    includes: [
+      "Series concept, story arc and episode scripts",
+      "Dialogue in Hindi, Hinglish or English",
+      "A recurring cast built as reference sheets, so faces and costumes stay the same in every episode",
+      "Vertical 9:16 episodes with a hook at the start and a cliffhanger at the end",
+      "Voices, music and sound design for every episode",
+    ],
+    goodFor: ["Micro drama and short video apps", "Brands that want a branded series instead of one ad", "Creators building a story led channel", "Pilots to test a story before a bigger production"],
+    films: [],
+    faqs: [
+      { q: "What is a micro drama?", a: "A short vertical series made for phones, with quick episodes, a small recurring cast and a cliffhanger at the end of each episode." },
+      { q: "How do you keep the same characters across episodes?", a: "We design every character, location and prop as a reference sheet before production, and every shot is checked against those sheets." },
+      { q: "Which languages can you make micro dramas in?", a: "Hindi, Hinglish and English, written and voiced for your audience." },
+      { q: "How many episodes can you produce?", a: "From a short pilot to a full season. We plan the number of episodes and the delivery schedule with you before production starts." },
     ],
   },
 ];

@@ -11,7 +11,7 @@ import { OG_IMAGE, breadcrumbs } from "@/data/seo";
 const DESC = "Rulers Studio is an AI film studio founded in 2026. We write, direct and finish AI ad films, product videos and brand stories for brands worldwide.";
 
 export const metadata: Metadata = {
-  title: "About the Studio",
+  title: { absolute: "About Rulers Studio, an AI Film Studio" },
   description: DESC,
   alternates: { canonical: "/about" },
   openGraph: { url: "/about", title: "About Rulers Studio, the AI film studio", description: DESC, images: [OG_IMAGE] },

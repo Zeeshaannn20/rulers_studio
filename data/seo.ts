@@ -1,11 +1,12 @@
 // SEO: target keywords, page titles/descriptions and structured data (JSON-LD) in one place.
 // Keyword groups are ordered by how broad (high-volume) the search is. Check real volumes in
 // Google Search Console → Performance once the site has been live for a few weeks.
-import { SITE, SERVICES } from "./site";
+import { SITE } from "./site";
 import type { Project } from "./projects";
 import type { Role } from "./roles";
 import { WRITEUPS } from "./writeups";
 import { FOUNDED, TEAM } from "./team";
+import { SERVICE_PAGES } from "./services";
 
 export const BASE = SITE.url.replace(/\/$/, "");
 export const abs = (path = "/") => (path.startsWith("http") ? path : BASE + (path.startsWith("/") ? path : "/" + path));
@@ -72,13 +73,13 @@ export function orgSchema() {
         foundingDate: FOUNDED,
         founder: TEAM.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role })),
         contactPoint: { "@type": "ContactPoint", contactType: "sales", email: SITE.email, url: abs("/contact"), availableLanguage: ["English", "Hindi"] },
-        knowsAbout: ["AI video production", "AI ad films", "AI commercials", "AI product videos", "AI brand stories", "UGC ads", "Generative AI filmmaking"],
+        knowsAbout: ["AI video production", "AI ad films", "AI commercials", "AI product videos", "AI brand films", "UGC ads", "AI micro dramas", "Generative AI filmmaking"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "AI video production services",
-          itemListElement: SERVICES.map((s) => ({
+          itemListElement: SERVICE_PAGES.map((s) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: s.title, description: s.body, serviceType: s.title, areaServed: "Worldwide", provider: { "@id": ORG_ID } },
+            itemOffered: { "@type": "Service", name: s.name, description: s.description, serviceType: s.name, url: abs(`/services/${s.slug}`), areaServed: "Worldwide", provider: { "@id": ORG_ID } },
           })),
         },
       },

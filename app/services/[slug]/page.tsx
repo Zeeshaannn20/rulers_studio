@@ -57,6 +57,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             {t}
           </p>
         ))}
+        {s.timeline && <p className="svc-time">{s.timeline}</p>}
         <div className="hero-ctas">
           <TLink className="btn solid" href="/contact">
             Start a project <Arrow />

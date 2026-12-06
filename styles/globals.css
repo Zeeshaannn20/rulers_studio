@@ -2149,3 +2149,5 @@ html.cv main > .statement,html.cv main > .sv-host,html.cv main > .process,html.c
 .guide-toc ol{margin:12px 0 0;gap:6px}
 .guide h2{scroll-margin-top:110px}
 .svc-more .lede a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.svc-time{margin:6px 0 0;color:var(--paper);font:600 12px/1.6 var(--caps);letter-spacing:.14em;text-transform:uppercase}
+.svc-time::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:10px;vertical-align:1px}
