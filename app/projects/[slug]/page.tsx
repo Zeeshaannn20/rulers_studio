@@ -32,10 +32,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       url,
       title: `${title} | Rulers Studio`,
       description,
-      images: p.coverImage ? [{ url: p.coverImage, alt: title }] : undefined,
+      images: p.shareImage ? [{ url: p.shareImage, alt: title }] : undefined,
       videos: p.videoUrl ? [{ url: p.videoUrl, type: "video/mp4" }] : undefined,
     },
-    twitter: { card: "summary_large_image", title: `${title} | Rulers Studio`, description, images: p.coverImage ? [p.coverImage] : undefined },
+    twitter: { card: "summary_large_image", title: `${title} | Rulers Studio`, description, images: p.shareImage ? [p.shareImage] : undefined },
   };
 }
 

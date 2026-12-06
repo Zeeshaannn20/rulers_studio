@@ -18,7 +18,8 @@ export type Project = {
   ratio: number; // width / height of the cover and card loop
   videoUrl?: string;
   previewUrl?: string;
-  coverImage?: string;
+  coverImage?: string; // shown on the site (WebP, sized for the screen)
+  shareImage?: string; // JPG for social previews, Google video results and the sitemap
   writeup?: string[];
   deliverables?: string;
   timeline?: string;
@@ -153,7 +154,9 @@ export const PROJECTS: Project[] = ROWS.map(([slug, name, typeTag, home, isConce
   aspectRatio: typeTag === "UGC Ad" || typeTag === "AI Avatar" || VERTICAL.has(slug) ? "9:16" : "16:9",
   ratio: typeTag === "UGC Ad" || typeTag === "AI Avatar" || VERTICAL.has(slug) ? 9 / 16 : WIDE[slug] ?? 16 / 9,
   deliverables: typeTag,
-  coverImage: FILMS.has(slug) ? `/media/films/${slug}.jpg` : LOCAL_COVER[slug] ?? driveCover(slug),
+  // WebP is about 70% lighter than the original JPG; the JPG stays for link previews and Google
+  coverImage: FILMS.has(slug) ? `/media/films/${slug}.webp` : LOCAL_COVER[slug] ?? driveCover(slug),
+  shareImage: FILMS.has(slug) ? `/media/films/${slug}.jpg` : LOCAL_COVER[slug],
   // Projects page cards play a light 6-second silent loop; the full film loads only on tap-for-sound or its own page
   previewUrl: FILMS.has(slug) ? `/media/previews/cards/${slug}.mp4` : LOCAL_PREVIEW[slug],
   videoUrl: FILMS.has(slug) ? `/media/films/${slug}.mp4` : undefined,

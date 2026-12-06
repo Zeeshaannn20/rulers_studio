@@ -22,8 +22,8 @@ export const SITE = {
   // Drop a finished showreel at /public/media/showreel.mp4 and set this to "/media/showreel.mp4"
   showreel: "/media/showreel.mp4", // 16:9 cut for desktop/tablet
   showreelMobile: "/media/showreel-mobile.mp4", // 9:16 cut for phones
-  showreelPoster: "/media/showreel.jpg",
-  showreelPosterMobile: "/media/showreel-mobile.jpg",
+  showreelPoster: "/media/showreel.webp",
+  showreelPosterMobile: "/media/showreel-mobile.webp",
   // Drop the AI intro clip at /public/intro/intro.mp4 and set this to "/intro/intro.mp4"
   introVideo: "",
   introEnterAt: 7.0, // second in the intro clip where ENTER is pressed

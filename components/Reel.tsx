@@ -12,7 +12,7 @@ export default function Reel({ controlled = false }: { controlled?: boolean }) {
     const phone = window.matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
     // on the opening stage the reel is first seen through the letters, held on the eye close-up,
     // so its poster is that same frame (never a different shot flashing in first)
-    const poster = controlled ? (phone ? "/media/showreel-reveal-mobile.jpg" : "/media/showreel-reveal.jpg") : phone ? SITE.showreelPosterMobile : SITE.showreelPoster;
+    const poster = controlled ? (phone ? "/media/showreel-reveal-mobile.webp" : "/media/showreel-reveal.webp") : phone ? SITE.showreelPosterMobile : SITE.showreelPoster;
     setSrc(phone ? { v: SITE.showreelMobile, p: poster } : { v: SITE.showreel, p: poster });
   }, [controlled]);
 

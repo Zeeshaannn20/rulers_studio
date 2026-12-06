@@ -121,7 +121,7 @@ export function videoSchema(p: Project) {
     "@type": "VideoObject",
     name: projectLabel(p),
     description: projectDescription(p),
-    thumbnailUrl: p.coverImage ? [abs(p.coverImage)] : [abs(OG_IMAGE.url)],
+    thumbnailUrl: p.shareImage ? [abs(p.shareImage)] : [abs(OG_IMAGE.url)],
     uploadDate: PUBLISHED,
     contentUrl: abs(p.videoUrl),
     embedUrl: abs(`/projects/${p.slug}`),

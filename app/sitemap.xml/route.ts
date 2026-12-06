@@ -25,9 +25,9 @@ export function GET() {
       priority: "0.8",
       freq: "monthly",
       extra: p.videoUrl
-        ? `<video:video><video:thumbnail_loc>${esc(abs(p.coverImage || "/og.jpg"))}</video:thumbnail_loc><video:title>${esc(projectLabel(p))}</video:title><video:description>${esc(projectDescription(p))}</video:description><video:content_loc>${esc(abs(p.videoUrl))}</video:content_loc><video:publication_date>${PUBLISHED}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>`
-        : p.coverImage && p.coverImage.startsWith("/")
-          ? `<image:image><image:loc>${esc(abs(p.coverImage))}</image:loc></image:image>`
+        ? `<video:video><video:thumbnail_loc>${esc(abs(p.shareImage || "/og.jpg"))}</video:thumbnail_loc><video:title>${esc(projectLabel(p))}</video:title><video:description>${esc(projectDescription(p))}</video:description><video:content_loc>${esc(abs(p.videoUrl))}</video:content_loc><video:publication_date>${PUBLISHED}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>`
+        : p.shareImage && p.shareImage.startsWith("/")
+          ? `<image:image><image:loc>${esc(abs(p.shareImage))}</image:loc></image:image>`
           : "",
     })),
     ...OPEN_ROLES.map((r) => ({ path: `/join-the-crew/${r.slug}`, priority: "0.6", freq: "weekly" })),
