@@ -2143,6 +2143,8 @@ html.cv main > .statement,html.cv main > .sv-host,html.cv main > .process,html.c
 }
 @media (max-width:640px){
   .svc-page,.svc-index,.svc-steps ol,.about-team ul{grid-template-columns:1fr}
+  /* phones: the service cards are a static list. Taps do nothing and there is no hover or tap highlight; desktop and tablet keep the links */
+  .svc-card{pointer-events:none;cursor:default;-webkit-tap-highlight-color:transparent}
 }
 .guide-toc{border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:12px}
 .guide-toc b{color:var(--paper);font:600 11px var(--caps);letter-spacing:.14em;text-transform:uppercase}
