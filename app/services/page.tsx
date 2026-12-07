@@ -4,10 +4,11 @@ import TLink from "@/components/TLink";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { Arrow } from "@/components/Icons";
-import { SERVICE_PAGES } from "@/data/services";
+import { INDUSTRIES, SERVICE_PAGES } from "@/data/services";
+import { getProject } from "@/data/projects";
 import { OG_IMAGE, breadcrumbs } from "@/data/seo";
 
-const DESC = "AI video production services from Rulers Studio: AI ad films, AI product videos, AI brand story films and AI UGC ads for brands worldwide.";
+const DESC = "AI video production services from Rulers Studio: AI ad films, AI product videos, AI brand story films, AI UGC ads and AI micro dramas for brands worldwide.";
 
 export const metadata: Metadata = {
   title: "AI Video Production Services",
@@ -36,6 +37,29 @@ export default function ServicesPage() {
             </span>
           </TLink>
         ))}
+      </section>
+      <section className="wrap svc-ind" aria-labelledby="svc-ind-h">
+        <h2 id="svc-ind-h">AI ads by industry</h2>
+        <ul>
+          {INDUSTRIES.map((ind) => (
+            <li key={ind.name}>
+              <h3>{ind.name}</h3>
+              <p>{ind.body}</p>
+              <p className="svc-ind-films">
+                <span>See:</span>
+                {ind.films
+                  .map(getProject)
+                  .filter((f) => !!f)
+                  .map((f) => (
+                    <TLink key={f!.slug} href={`/projects/${f!.slug}`}>
+                      {f!.name}
+                      {f!.isConcept ? " (concept)" : ""}
+                    </TLink>
+                  ))}
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
       <Footer />
     </>

@@ -50,6 +50,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "How long does an AI ad film take?", a: "Most films are delivered in days, not weeks, because there is no location, crew or reshoot to plan. We confirm the exact timeline with your quote." },
       { q: "How much does an AI ad film cost?", a: "It depends on the length, the number of shots and characters, and how many versions you need. Send your brief and we will reply with a clear quote." },
       { q: "Can you use our real product, logo and brand colours?", a: "Yes. We work from your product photos, logo and brand guidelines so the film matches your brand exactly." },
+      { q: "Do you make the music and sound for the ad?", a: "Yes. Every film is finished with music, sound effects and voice over. We can make an original track for your ad instead of using a stock one." },
     ],
   },
   {
@@ -104,6 +105,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Can you tell our real founder story?", a: "Yes. We interview you or work from your notes, then write and direct the story. Real people can be represented with your consent." },
       { q: "How long are brand story films?", a: "Usually 30 seconds to 2 minutes, with shorter cut downs for social media. We recommend a length based on where it will run." },
       { q: "Can the film be in Hindi or other languages?", a: "Yes. We can write, voice and subtitle the film in the languages your audience speaks." },
+      { q: "Do you make AI short films as well as brand films?", a: "Yes. We also make AI short films and micro dramas, written and directed with the same process: script, virtual set, directed shots, edit and sound." },
     ],
   },
   {
@@ -159,6 +161,15 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "How many episodes can you produce?", a: "From a short pilot to a full season. We plan the number of episodes and the delivery schedule with you before production starts." },
     ],
   },
+];
+
+// Industries on /services. Each one links only to films already on the site, so every claim can be checked.
+export const INDUSTRIES: { name: string; body: string; films: string[] }[] = [
+  { name: "Fashion and apparel", body: "Lookbook films, jacket and streetwear ads, and creator style reels built from your real garments, with the fit and fabric shown up close.", films: ["snitch", "overlays", "bonkers-corner"] },
+  { name: "Food and beverage", body: "Pours, splashes, macro packshots and story led ads for food, drink and delivery brands.", films: ["amul", "monster", "swish"] },
+  { name: "Luxury and watches", body: "Slow, detail led product films where every reflection, dial and edge has to look exactly right.", films: ["rolex"] },
+  { name: "Automotive", body: "Car films with chase shots, aerials and coastal roads, without closing a road or booking a drone crew.", films: ["automotive-film"] },
+  { name: "Home and furniture", body: "Films that place your product inside the everyday moments where people actually use it.", films: ["neel-kamal"] },
 ];
 
 export const getServicePage = (slug: string) => SERVICE_PAGES.find((s) => s.slug === slug);

@@ -2146,6 +2146,16 @@ html.cv main > .statement,html.cv main > .sv-host,html.cv main > .process,html.c
   /* phones: the service cards are a static list. Taps do nothing and there is no hover or tap highlight; desktop and tablet keep the links */
   .svc-card{pointer-events:none;cursor:default;-webkit-tap-highlight-color:transparent}
 }
+.svc-ind{padding-bottom:clamp(64px,9vw,130px);color:var(--soft)}
+.svc-ind h2{color:var(--paper);font:600 clamp(26px,2.6vw,38px)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 clamp(20px,3vw,32px)}
+.svc-ind ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px)}
+.svc-ind li{padding:22px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.svc-ind h3{margin:0;color:var(--paper);font:600 clamp(20px,1.8vw,26px)/1.2 var(--display);letter-spacing:-.02em}
+.svc-ind p{margin:0;font-size:16px;line-height:1.7}
+.svc-ind-films{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.svc-ind-films span{font:600 11px var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.svc-ind-films a{color:var(--paper);text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:4px}
+@media (max-width:640px){.svc-ind ul{grid-template-columns:1fr}}
 .guide-toc{border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:12px}
 .guide-toc b{color:var(--paper);font:600 11px var(--caps);letter-spacing:.14em;text-transform:uppercase}
 .guide-toc ol{margin:12px 0 0;gap:6px}

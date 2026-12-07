@@ -4,7 +4,7 @@ import Words from "@/components/Words";
 import Footer from "@/components/Footer";
 import { SITE } from "@/data/site";
 
-export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = { title: "Privacy Policy", description: "What Rulers Studio collects through this website, why, how long it is kept, and how to turn analytics and ad tracking off.", alternates: { canonical: "/privacy" } };
 
 export default function PrivacyPage() {
   return (

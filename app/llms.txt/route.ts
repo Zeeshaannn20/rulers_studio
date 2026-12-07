@@ -12,7 +12,7 @@ export function GET() {
   const lines = [
     `# ${SITE.name}`,
     "",
-    "> Rulers Studio is an AI film studio founded in 2026. It writes, directs and finishes AI ad films, AI product videos, AI brand story films and AI UGC ads for brands worldwide, made with generative AI instead of a physical shoot.",
+    "> Rulers Studio is an AI film studio founded in 2026. It writes, directs and finishes AI ad films, AI product videos, AI brand story films, AI UGC ads and AI micro dramas for brands worldwide, made with generative AI instead of a physical shoot.",
     "",
     `Contact: ${SITE.email}. Enquiries: ${BASE}/contact`,
     "",

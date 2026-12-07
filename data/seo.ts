@@ -46,7 +46,7 @@ export const KEYWORDS = [
 
 export const HOME_TITLE = "Rulers Studio | AI Ad Film & AI Video Production Studio";
 export const HOME_DESC =
-  "AI video production studio working with brands worldwide. We make AI ad films, AI commercials, product videos, brand stories and UGC ads.";
+  "AI video production studio working with brands worldwide. We make AI ad films, product videos, brand stories, UGC ads and micro dramas.";
 
 export const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: "Rulers Studio, AI ad film and AI video production studio" };
 
@@ -169,7 +169,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What kinds of AI videos do you make?",
-    a: "AI ad creatives and commercials, AI product videos, AI brand stories, and UGC-style video ads for Instagram and Meta.",
+    a: "AI ad creatives and commercials, AI product videos, AI brand stories, UGC-style video ads for Instagram and Meta, and AI micro dramas and short films.",
   },
   {
     q: "How much does an AI ad film cost?",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Words from "@/components/Words";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = { title: "Terms of Use", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = { title: "Terms of Use", description: "Terms of use for the Rulers Studio website, including how brand names appear in our concept films.", alternates: { canonical: "/terms" } };
 
 export default function TermsPage() {
   return (
