@@ -163,6 +163,16 @@ export default function GeneratorOrStudioGuide() {
           different jobs.
         </p>
 
+        <h2 id="freelancer">What about a freelancer?</h2>
+        <p>A third option is a single freelancer who makes AI videos. It can work well, as long as you check a few things first:</p>
+        <ul>
+          <li>Does one person cover the script, the direction, the edit and the sound, or only the generation?</li>
+          <li>Can they keep the same face and product across a whole film, not just one clip?</li>
+          <li>Can they deliver several films or many versions on your deadline?</li>
+          <li>What happens to your project if they are unavailable?</li>
+        </ul>
+        <p>For a single short clip, a good freelancer is often enough. For campaigns, regular volume or films where every shot has to match, a studio with a team is the safer choice.</p>
+
         <h2 id="hiring">What to ask before hiring an AI video studio</h2>
         <ul>
           <li>Can I see finished films, not just single shots?</li>
