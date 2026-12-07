@@ -43,7 +43,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Edit, music, sound effects and voice over",
       "Cut downs and versions for TV, YouTube, Instagram and Meta ads",
     ],
-    goodFor: ["Brand campaigns and launches", "Festive and seasonal ads", "Stories that would need many locations or a big cast", "Brands that want to test several creative ideas before spending on media"],
+    goodFor: ["Brand campaigns and launches", "Festive and seasonal ads", "Humour led ads with a story and a punchline", "Stories that would need many locations or a big cast", "Brands that want to test several creative ideas before spending on media"],
     films: ["neel-kamal", "swish", "amul", "automotive-film"],
     needs: [
       "A short brief: the product, who it is for and where the ad will run",
@@ -58,6 +58,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "How long does an AI ad film take?", a: "Most films are delivered in days, not weeks, because there is no location, crew or reshoot to plan. We confirm the exact timeline with your quote." },
       { q: "How much does an AI ad film cost?", a: "It depends on the length, the number of shots and characters, and how many versions you need. Send your brief and we will reply with a clear quote." },
       { q: "Can you use our real product, logo and brand colours?", a: "Yes. We work from your product photos, logo and brand guidelines so the film matches your brand exactly." },
+      { q: "Can you make funny ads?", a: "Yes. Many of our scripts are comedy: a relatable situation, a twist and a punchline that lands on the product. Our writers plan the timing and the director stages every beat, like the Swish film on our projects page." },
+      { q: "Can you put a celebrity or a real person in an AI ad?", a: "Only with that person's written consent and the rights to use their likeness. Without it, we write original characters for your ad instead." },
       { q: "Do you make the music and sound for the ad?", a: "Yes. Every film is finished with music, sound effects and voice over. We can make an original track for your ad instead of using a stock one." },
       { q: "What lengths and formats do you deliver?", a: "The lengths and aspect ratios you need, such as 16:9 for YouTube and TV and 9:16 for Reels, plus shorter cut downs of the main film." },
       { q: "How many revisions are included?", a: "Two rounds of revisions are included in every quote." },
