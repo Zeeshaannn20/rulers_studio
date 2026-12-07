@@ -61,6 +61,7 @@ export default function GuidePage() {
         <span className="eyebrow">Guide</span>
         <Words as="h1" className="h-l" text="AI ad film making: a complete guide for brands" immediate />
         <p className="lede svc-page-lede">{DESC}</p>
+        <p className="guide-meta">By the Rulers Studio team. Published 2 December 2026.</p>
       </section>
 
       <article className="wrap legal about guide">

@@ -2156,6 +2156,8 @@ html.cv main > .statement,html.cv main > .sv-host,html.cv main > .process,html.c
 .svc-ind-films span{font:600 11px var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .svc-ind-films a{color:var(--paper);text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:4px}
 @media (max-width:640px){.svc-ind ul{grid-template-columns:1fr}}
+.guide-meta{margin:14px 0 0;font:600 11px var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.svc-brief-btn{margin-top:22px;align-self:flex-start}
 .guide-toc{border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:12px}
 .guide-toc b{color:var(--paper);font:600 11px var(--caps);letter-spacing:.14em;text-transform:uppercase}
 .guide-toc ol{margin:12px 0 0;gap:6px}

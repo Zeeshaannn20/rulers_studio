@@ -12,6 +12,7 @@ export type ServicePage = {
   goodFor: string[];
   films: string[]; // project slugs shown on the page
   timeline?: string; // shown under the intro; only claims the site already makes on the home page
+  needs: string[]; // "What we need from you"
   faqs: { q: string; a: string }[];
 };
 
@@ -44,6 +45,13 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     goodFor: ["Brand campaigns and launches", "Festive and seasonal ads", "Stories that would need many locations or a big cast", "Brands that want to test several creative ideas before spending on media"],
     films: ["neel-kamal", "swish", "amul", "automotive-film"],
+    needs: [
+      "A short brief: the product, who it is for and where the ad will run",
+      "Your logo, brand colours and any brand guidelines",
+      "Product photos, if the product appears on screen",
+      "Two or three ads you like, and what you like about them",
+      "Any lines, offers or disclaimers that must appear",
+    ],
     faqs: [
       { q: "What is an AI ad film?", a: "A brand commercial made with generative AI instead of a physical shoot. The script, direction, edit and sound are done by people; AI replaces the cameras, sets and crew." },
       { q: "Will my AI ad film look like AI?", a: "It should not. Every shot is directed, reviewed and redone until faces, light and movement look real, and the film is finished with professional editing and sound design." },
@@ -51,6 +59,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "How much does an AI ad film cost?", a: "It depends on the length, the number of shots and characters, and how many versions you need. Send your brief and we will reply with a clear quote." },
       { q: "Can you use our real product, logo and brand colours?", a: "Yes. We work from your product photos, logo and brand guidelines so the film matches your brand exactly." },
       { q: "Do you make the music and sound for the ad?", a: "Yes. Every film is finished with music, sound effects and voice over. We can make an original track for your ad instead of using a stock one." },
+      { q: "What lengths and formats do you deliver?", a: "The lengths and aspect ratios you need, such as 16:9 for YouTube and TV and 9:16 for Reels, plus shorter cut downs of the main film." },
+      { q: "How many revisions are included?", a: "Two rounds of revisions are included in every quote." },
     ],
   },
   {
@@ -73,11 +83,19 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     goodFor: ["Product launches", "Ecommerce and marketplace listings", "Performance ads that need many variations", "Products that are hard or expensive to shoot"],
     films: ["monster", "rolex", "amul"],
+    needs: [
+      "Clear product photos from several angles, including close ups of labels",
+      "Your logo and brand guidelines",
+      "Where the video will run and the formats you need",
+      "Any claims or on screen text that must appear",
+    ],
     faqs: [
       { q: "What do you need from us to make a product video?", a: "Clear photos of the product from several angles, your logo and any brand guidelines. No sample shipment or studio shoot is needed." },
       { q: "Will the product look exactly like ours?", a: "We build the product from your photos and check every shot against them, so labels, shapes and colours stay accurate." },
       { q: "Can we get vertical and horizontal versions?", a: "Yes. We deliver the formats you need, such as 9:16 for Reels and 16:9 for YouTube and websites." },
       { q: "How fast can you deliver?", a: "Product videos are usually delivered in days. We confirm the timeline with your quote." },
+      { q: "Can you make several versions of the same product video?", a: "Yes. Because there is no physical shoot, we can make the same product video in several looks, backgrounds, lengths and formats for testing." },
+      { q: "How many revisions are included?", a: "Two rounds of revisions are included in every quote." },
     ],
   },
   {
@@ -100,12 +118,19 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     goodFor: ["Founder and origin stories", "Brand anniversaries and milestones", "Emotional festive campaigns", "Purpose and culture films"],
     films: ["neel-kamal", "swish", "automotive-film"],
+    needs: [
+      "The story: how the brand started, who it is for and what it believes",
+      "Founder notes, or time for a short call so we can hear the story from you",
+      "Your logo, colours and photos of real products or places",
+      "Where the film will run and how long it should be",
+    ],
     faqs: [
       { q: "What is a brand story film?", a: "A film about why your brand exists and what it means to people, rather than a list of product features. It builds trust and recall." },
       { q: "Can you tell our real founder story?", a: "Yes. We interview you or work from your notes, then write and direct the story. Real people can be represented with your consent." },
       { q: "How long are brand story films?", a: "Usually 30 seconds to 2 minutes, with shorter cut downs for social media. We recommend a length based on where it will run." },
       { q: "Can the film be in Hindi or other languages?", a: "Yes. We can write, voice and subtitle the film in the languages your audience speaks." },
       { q: "Do you make AI short films as well as brand films?", a: "Yes. We also make AI short films and micro dramas, written and directed with the same process: script, virtual set, directed shots, edit and sound." },
+      { q: "How many revisions are included?", a: "Two rounds of revisions are included in every quote." },
     ],
   },
   {
@@ -128,11 +153,19 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     goodFor: ["Meta and Instagram performance ads", "Fashion and apparel brands", "D2C brands that need constant fresh creative", "Testing many angles before scaling spend"],
     films: ["snitch", "overlays", "bonkers-corner"],
+    needs: [
+      "The product and the offer you want to push",
+      "Who the buyer is and what usually stops them from buying",
+      "Product photos, and real customer reviews if you can share them",
+      "The hooks or angles you want to test",
+    ],
     faqs: [
       { q: "What is an AI UGC ad?", a: "A short, creator style video made with AI that looks like a real person filmed it on their phone. It is built for Reels and Meta ads." },
       { q: "Why use AI for UGC ads?", a: "You can make many variations of hooks, faces and settings quickly, which makes testing ads much faster and cheaper than booking creators for every version." },
       { q: "Can you show our real clothes or products?", a: "Yes. We work from your product photos so the outfits and products in the video match what you sell." },
       { q: "Do you deliver captions and different lengths?", a: "Yes. Videos come in vertical format with captions, in the lengths your ads need." },
+      { q: "Which platforms are these videos made for?", a: "Instagram Reels and Meta ads first: vertical 9:16 with captions. The same videos also work on YouTube Shorts and other vertical feeds." },
+      { q: "How many variations can you make?", a: "As many as your test plan needs. We agree the number of hooks, faces and settings with you before production starts." },
     ],
   },
   {
@@ -154,11 +187,19 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     goodFor: ["Micro drama and short video apps", "Brands that want a branded series instead of one ad", "Creators building a story led channel", "Pilots to test a story before a bigger production"],
     films: [],
+    needs: [
+      "Your idea or genre, or a brief so we can develop one",
+      "The platform and the episode length you are aiming for",
+      "How many episodes you want for the pilot or the season",
+      "The language: Hindi, Hinglish or English",
+    ],
     faqs: [
       { q: "What is a micro drama?", a: "A short vertical series made for phones, with quick episodes, a small recurring cast and a cliffhanger at the end of each episode." },
       { q: "How do you keep the same characters across episodes?", a: "We design every character, location and prop as a reference sheet before production, and every shot is checked against those sheets." },
       { q: "Which languages can you make micro dramas in?", a: "Hindi, Hinglish and English, written and voiced for your audience." },
       { q: "How many episodes can you produce?", a: "From a short pilot to a full season. We plan the number of episodes and the delivery schedule with you before production starts." },
+      { q: "Can you write the story for us?", a: "Yes. We develop the series concept, the story arc and the episode scripts, or we work from your idea." },
+      { q: "How long is each episode?", a: "It depends on the platform. We agree the episode length with you before writing starts." },
     ],
   },
 ];

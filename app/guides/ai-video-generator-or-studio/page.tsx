@@ -79,6 +79,7 @@ export default function GeneratorOrStudioGuide() {
         <span className="eyebrow">Guide</span>
         <Words as="h1" className="h-l" text="AI video generator or AI video studio?" immediate />
         <p className="lede svc-page-lede">{DESC}</p>
+        <p className="guide-meta">By the Rulers Studio team. Published 7 December 2026.</p>
       </section>
 
       <article className="wrap legal about guide">

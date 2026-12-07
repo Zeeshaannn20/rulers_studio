@@ -99,6 +99,28 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         </ol>
       </section>
 
+      <section className="wrap svc-page">
+        <div>
+          <h2>What we need from you</h2>
+          <ul>
+            {s.needs.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>What happens next</h2>
+          <ul>
+            <li>Send your brief through the contact form.</li>
+            <li>We reply with a clear quote and a timeline.</li>
+            <li>Two rounds of revisions are included in every quote.</li>
+          </ul>
+          <TLink className="btn solid svc-brief-btn" href="/contact">
+            Send your brief <Arrow />
+          </TLink>
+        </div>
+      </section>
+
       {films.length > 0 && (
         <section className="wrap cinema-next">
           <h2 className="eyebrow">Related films</h2>
