@@ -71,7 +71,7 @@ export const FILM_STRIP: { slug: string; clip?: string }[] = [
 ];
 
 // Client names (kept for later use; the strip under the hero now shows the film strip)
-export const CLIENTS = ["Emergent Labs", "Chalant Media Corp"];
+export const CLIENTS = ["Emergent", "Shiprocket"];
 
 export const BUDGETS = [
   "Under ₹10,000",

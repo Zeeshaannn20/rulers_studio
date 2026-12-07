@@ -34,6 +34,7 @@ export default function AboutPage() {
           cinematic quality can be made with generative AI, as long as it is written, directed and finished by people who care about film.
         </p>
         <p>We spent our first months building a portfolio, and began working with clients in September 2026. Today we make films for brands all over the world, and everything from the brief to the final film is handled online.</p>
+        <p>Our clients include Emergent and Shiprocket.</p>
 
         <h2>What we make</h2>
         <ul>

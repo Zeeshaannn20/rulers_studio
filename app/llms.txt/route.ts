@@ -1,4 +1,4 @@
-import { SITE } from "@/data/site";
+import { CLIENTS, SITE } from "@/data/site";
 import { BASE, projectLabel } from "@/data/seo";
 import { SERVICE_PAGES } from "@/data/services";
 import { PAGE_PROJECTS } from "@/data/projects";
@@ -27,6 +27,7 @@ export function GET() {
     "",
     "## About",
     `- [About the studio and team](${BASE}/about)`,
+    `- Clients include ${CLIENTS.join(" and ")}.`,
     `- [Open roles](${BASE}/join-the-crew)`,
     "",
   ];
