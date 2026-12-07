@@ -21,6 +21,7 @@ export function GET() {
     "",
     "## Guides",
     `- [AI ad films: a guide for brands](${BASE}/guides/ai-ad-films): what AI ad films are, how they are made, what affects cost and timeline, and when a real shoot is still better.`,
+    `- [AI video generator or AI video studio?](${BASE}/guides/ai-video-generator-or-studio): when a self serve AI video tool is enough, when a brand needs a studio, and how to decide.`,
     "",
     "## Films",
     ...PAGE_PROJECTS.map((p) => `- [${projectLabel(p)}](${BASE}/projects/${p.slug})${WRITEUPS[p.slug] ? `: ${WRITEUPS[p.slug].summary}` : ""}`),

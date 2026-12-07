@@ -18,6 +18,7 @@ export function GET() {
     ...SERVICE_PAGES.map((s) => ({ path: `/services/${s.slug}`, priority: "0.9", freq: "monthly" })),
     { path: "/about", priority: "0.7", freq: "monthly" },
     { path: "/guides/ai-ad-films", priority: "0.8", freq: "monthly" },
+    { path: "/guides/ai-video-generator-or-studio", priority: "0.7", freq: "monthly" },
     { path: "/contact", priority: "0.8", freq: "monthly" },
     { path: "/join-the-crew", priority: "0.7", freq: "weekly" },
     ...PAGE_PROJECTS.map((p) => ({

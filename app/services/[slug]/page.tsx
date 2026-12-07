@@ -108,7 +108,8 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
 
       <section className="wrap svc-page svc-more">
         <p className="lede">
-          New to AI video? Read our <TLink href="/guides/ai-ad-films">complete guide to AI ad films</TLink>: how they are made, what affects the cost, and when a real shoot is still better.
+          New to AI video? Read our <TLink href="/guides/ai-ad-films">complete guide to AI ad films</TLink>: how they are made, what affects the cost, and when a real shoot is still better. Tried AI video tools yourself? See{" "}
+          <TLink href="/guides/ai-video-generator-or-studio">when a generator is enough and when you need a studio</TLink>.
         </p>
       </section>
 
