@@ -192,6 +192,10 @@ export const FAQS: { q: string; a: string }[] = [
     a: "Yes. We make creator-style UGC video ads that feel native to Instagram Reels and Meta ads, and we can produce many variations for testing without booking a creator for each one.",
   },
   {
+    q: "Can we use the film commercially, and who owns it?",
+    a: "Yes. The final film is made for your brand, and it is yours to use in ads and on any platform, as set out in your agreement with us.",
+  },
+  {
     q: "Do you work with brands worldwide?",
     a: "Yes. We work with brands all over the world. Everything from the brief to the final film is handled online.",
   },
