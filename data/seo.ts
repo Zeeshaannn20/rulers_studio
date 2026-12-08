@@ -44,7 +44,7 @@ export const KEYWORDS = [
   "generative AI video agency",
 ];
 
-export const HOME_TITLE = "Rulers Studio | AI Ad Film & AI Video Production Studio";
+export const HOME_TITLE = "Rulers Studio | AI Ad Film Studio for Brands Worldwide";
 export const HOME_DESC =
   "AI video production studio working with brands worldwide. We make AI ad films, product videos, brand stories, UGC ads and micro dramas.";
 
