@@ -109,6 +109,9 @@ export const metadata: Metadata = {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
     other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
   },
+  // Meta Business Manager domain verification for rulersstudio.com. It must be in the server HTML
+  // (Meta's checker does not run JavaScript), so it lives here and is on every page, the home page included.
+  other: { "facebook-domain-verification": "fth5b6ukl2cvqsqc25k864jrosk2r9" },
   formatDetection: { telephone: false, email: false, address: false },
 };
 

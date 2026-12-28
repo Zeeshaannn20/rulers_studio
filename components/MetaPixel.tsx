@@ -28,6 +28,9 @@ function loadPixel() {
   t.async = true;
   t.src = "https://connect.facebook.net/en_US/fbevents.js";
   document.head.appendChild(t);
+  // Stop the Pixel's automatic page scanning (button text, page metadata). It can pick up text that is
+  // not the visitor's, such as the studio's own email in a mailto link. Must run before init.
+  n("set", "autoConfig", false, PIXEL_ID);
   n("init", PIXEL_ID);
 }
 
