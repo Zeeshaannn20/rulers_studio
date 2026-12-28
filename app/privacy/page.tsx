@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       </section>
       <section className="wrap">
         <div className="legal">
-          <p>Last updated: 6 November 2026</p>
+          <p>Last updated: 28 December 2026</p>
           <p>
             This page explains what Rulers Studio collects when you use rulersstudio.com, why, and who it is shared with. Questions or
             requests: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
@@ -73,6 +73,15 @@ export default function PrivacyPage() {
             </a>
             . When you send us a form or book a call, we save the source of your visit (for example &ldquo;Instagram ad&rdquo;) with
             it, so we know which of our posts and ads work.
+          </p>
+          <p>
+            We use Google signals in Google Analytics. If you are signed in to Google and have turned on Ads Personalisation, Google may
+            link your visit to your account and show us grouped information such as age range, gender and interests. We cannot identify
+            you from it. You can manage or delete this data in Google&rsquo;s{" "}
+            <a href="https://myactivity.google.com/" target="_blank" rel="noopener noreferrer">
+              My Activity
+            </a>
+            .
           </p>
           <p>
             You can change your choice at any time: <ConsentReset />
